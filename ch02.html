@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 2 - Calculations and Strings | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 2 · Calculations and Strings</h1>
+<div class="h1ar">الفصل الثاني · الحسابات والنصوص</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 32</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo Python course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "What does print(50 + 100) show?", "qa": "ماذا يعرض print(50 + 100)؟", "o": [["150", "150"], ["50 + 100", "50 + 100"], ["50100", "50100"], ["An error", "خطأ"]], "w": "+ between two numbers adds them.", "wa": "علامة + بين رقمين تجمعهما.", "a": 0}, {"q": "What does print(7 - 2) show?", "qa": "ماذا يعرض print(7 - 2)؟", "o": [["72", "72"], ["9", "9"], ["An error", "خطأ"], ["5", "5"]], "w": "- subtracts the second number from the first.", "wa": "علامة - تطرح الرقم الثاني من الأول.", "a": 3}, {"q": "What does print(15 / 5) show?", "qa": "ماذا يعرض print(15 / 5)؟", "o": [["15 / 5", "15 / 5"], ["An error", "خطأ"], ["3.0", "3.0"], ["3", "3"]], "w": "Division with / always gives a decimal answer.", "wa": "القسمة بـ / تعطي ناتجًا عشريًا دائمًا.", "a": 2}, {"q": "Which symbol divides in Python?", "qa": "أي رمز يعني القسمة في بايثون؟", "o": [["%", "%"], ["/", "/"], ["÷", "÷"], ["*", "*"]], "w": "The slash / is division; ÷ is not a Python symbol.", "wa": "الشرطة المائلة / هي القسمة، و÷ ليست رمزًا في بايثون.", "a": 1}, {"q": "What does print('50 + 100') show?", "qa": "ماذا يعرض print('50 + 100')؟", "o": [["50 + 100", "50 + 100"], ["150", "150"], ["50100", "50100"], ["An error", "خطأ"]], "w": "Quotes make it text, so nothing is added.", "wa": "التنصيص يجعله نصًا، فلا يُجمع شيء.", "a": 0}, {"q": "Which line prints Today is the 10th?", "qa": "أي سطر يطبع Today is the 10th؟", "o": [["print('Today is the + 17 - 7 + th')", "print('Today is the + 17 - 7 + th')"], ["print('Today is the (17 - 7)th')", "print('Today is the (17 - 7)th')"], ["print(Today is the 17 - 7th)", "print(Today is the 17 - 7th)"], ["print('Today is the ' + str(17 - 7) + 'th')", "print('Today is the ' + str(17 - 7) + 'th')"]], "w": "Calculate, convert with str(), then join the pieces.", "wa": "احسب، ثم حوّل بـ str()، ثم الصق الأجزاء.", "a": 3}, {"q": "What does print('The answer is ' + str(2 * 5)) show?", "qa": "ماذا يعرض print('The answer is ' + str(2 * 5))؟", "o": [["The answer is 25", "The answer is 25"], ["An error", "خطأ"], ["The answer is 10", "The answer is 10"], ["The answer is 2 * 5", "The answer is 2 * 5"]], "w": "2 * 5 is 10, str() makes it text, and + joins.", "wa": "‏2 * 5 تساوي 10، وstr() تحولها إلى نص، و+ تلصق.", "a": 2}, {"q": "What does type('1') show?", "qa": "ماذا يعرض type('1')؟", "o": [["An error", "خطأ"], ["<class 'str'>", "<class 'str'>"], ["<class 'int'>", "<class 'int'>"], ["1", "1"]], "w": "Quotes make it text, so the type is str.", "wa": "التنصيص يجعله نصًا، فنوعه str.", "a": 1}, {"q": "What does type(1) show?", "qa": "ماذا يعرض type(1)؟", "o": [["<class 'int'>", "<class 'int'>"], ["<class 'str'>", "<class 'str'>"], ["int", "int"], ["1", "1"]], "w": "Without quotes it is a whole number, an int.", "wa": "بدون تنصيص هو عدد صحيح، أي int.", "a": 0}, {"q": "What does print('a' + 'b') show?", "qa": "ماذا يعرض print('a' + 'b')؟", "o": [["a + b", "a + b"], ["An error", "خطأ"], ["a b", "a b"], ["ab", "ab"]], "w": "+ between two strings joins them with no space.", "wa": "علامة + بين نصين تلصقهما بلا مسافة.", "a": 3}, {"q": "What happens with print('a' + 1)?", "qa": "ماذا يحدث في print('a' + 1)؟", "o": [["a 1", "a 1"], ["It prints nothing", "لا يطبع شيئًا"], ["A TypeError", "خطأ TypeError"], ["a1", "a1"]], "w": "Text and a number cannot be added; convert the number first.", "wa": "نص ورقم لا يُجمعان، حوّل الرقم أولًا.", "a": 2}, {"q": "What does print(str(5)) show?", "qa": "ماذا يعرض print(str(5))؟", "o": [["55", "55"], ["5 as text", "5 كنص"], ["An error", "خطأ"], ["<class 'str'>", "<class 'str'>"]], "w": "str() turns the number into text; the console looks the same.", "wa": "‏str() تحول الرقم إلى نص، والشاشة تبدو نفسها.", "a": 1}, {"q": "What does print(2 * 3) show?", "qa": "ماذا يعرض print(2 * 3)؟", "o": [["6", "6"], ["23", "23"], ["2 3", "2 3"], ["An error", "خطأ"]], "w": "* multiplies.", "wa": "النجمة * للضرب.", "a": 0}, {"q": "What does print(2 + 3 * 4) show?", "qa": "ماذا يعرض print(2 + 3 * 4)؟", "o": [["20", "20"], ["24", "24"], ["9", "9"], ["14", "14"]], "w": "Multiplication runs before addition: 3 * 4 is 12, then 2 + 12.", "wa": "الضرب قبل الجمع: 3 * 4 = 12 ثم 2 + 12.", "a": 3}, {"q": "What does print('5' * 3) show?", "qa": "ماذا يعرض print('5' * 3)؟", "o": [["5 * 3", "5 * 3"], ["An error", "خطأ"], ["555", "555"], ["15", "15"]], "w": "Multiplying text by a number repeats the text.", "wa": "ضرب نص في رقم يكرر النص.", "a": 2}, {"q": "What type is the answer of 9 / 3?", "qa": "ما نوع ناتج 9 / 3؟", "o": [["bool", "bool"], ["float", "float"], ["int", "int"], ["str", "str"]], "w": "Division always gives a float, so 9 / 3 is 3.0.", "wa": "القسمة تعطي float دائمًا، فـ 9 / 3 تساوي 3.0.", "a": 1}, {"q": "What does print(9 / 3) show?", "qa": "ماذا يعرض print(9 / 3)؟", "o": [["3.0", "3.0"], ["3", "3"], ["9 / 3", "9 / 3"], ["An error", "خطأ"]], "w": "The decimal point shows it is a float.", "wa": "الفاصلة العشرية تُظهر أنه float.", "a": 0}, {"q": "What does print('2' + '3') show?", "qa": "ماذا يعرض print('2' + '3')؟", "o": [["5", "5"], ["2 3", "2 3"], ["An error", "خطأ"], ["23", "23"]], "w": "Two strings join, so the digits sit next to each other.", "wa": "نصان يُلصقان، فيظهر الرقمان متجاورين.", "a": 3}, {"q": "What does print(7 + 3) show?", "qa": "ماذا يعرض print(7 + 3)؟", "o": [["7 3", "7 3"], ["An error", "خطأ"], ["10", "10"], ["73", "73"]], "w": "Two numbers add, so the answer is 10.", "wa": "رقمان يُجمعان، فالناتج 10.", "a": 2}, {"q": "What does print(10 % 3) show?", "qa": "ماذا يعرض print(10 % 3)؟", "o": [["0", "0"], ["1", "1"], ["3", "3"], ["3.33", "3.33"]], "w": "% gives the remainder: 10 = 3 * 3 + 1.", "wa": "% تعطي الباقي: 10 = 3 * 3 + 1.", "a": 1}, {"q": "What does print(3 ** 2) show?", "qa": "ماذا يعرض print(3 ** 2)؟", "o": [["9", "9"], ["6", "6"], ["32", "32"], ["5", "5"]], "w": "** means power: 3 * 3.", "wa": "** تعني الأس: 3 * 3.", "a": 0}, {"q": "Why does print('50' + '30') show 5030?", "qa": "لماذا يعرض print('50' + '30') الرقم 5030؟", "o": [["Python adds them wrongly", "بايثون تجمعهما خطأ"], ["The + means join numbers", "علامة + تعني لصق الأرقام"], ["It is a bug", "إنه خطأ برمجي"], ["Both are text, so they join", "كلاهما نص، فيُلصقان"]], "w": "Quotes make them strings, and + joins strings.", "wa": "التنصيص يجعلهما نصين، و+ تلصق النصوص.", "a": 3}, {"q": "What error appears when you add text and a number?", "qa": "ما الخطأ الذي يظهر عند جمع نص ورقم؟", "o": [["NameError", "NameError"], ["No error", "لا خطأ"], ["TypeError", "TypeError"], ["SyntaxError", "SyntaxError"]], "w": "Python refuses to mix types with +.", "wa": "بايثون ترفض خلط الأنواع مع +.", "a": 2}, {"q": "What does print('Total: ' + str(100)) show?", "qa": "ماذا يعرض print('Total: ' + str(100))؟", "o": [["Total: str(100)", "Total: str(100)"], ["Total: 100", "Total: 100"], ["Total: 100 as a number", "Total: 100 كرقم"], ["An error", "خطأ"]], "w": "str(100) becomes text and joins the label.", "wa": "‏str(100) تصبح نصًا وتُلصق بالعنوان.", "a": 1}, {"q": "What does print(1 + 2 + 3) show?", "qa": "ماذا يعرض print(1 + 2 + 3)؟", "o": [["6", "6"], ["123", "123"], ["1 2 3", "1 2 3"], ["An error", "خطأ"]], "w": "Numbers add from left to right.", "wa": "الأرقام تُجمع من اليسار إلى اليمين.", "a": 0}, {"q": "What does print('1' + '2' + '3') show?", "qa": "ماذا يعرض print('1' + '2' + '3')؟", "o": [["6", "6"], ["1 2 3", "1 2 3"], ["An error", "خطأ"], ["123", "123"]], "w": "Three strings join into one piece of text.", "wa": "ثلاثة نصوص تُلصق في نص واحد.", "a": 3}, {"q": "Which value is a string?", "qa": "أي قيمة نص؟", "o": [["20.0", "20.0"], ["20 + 0", "20 + 0"], ["'20'", "'20'"], ["20", "20"]], "w": "Only the quoted value is text.", "wa": "القيمة بين التنصيص وحدها نص.", "a": 2}, {"q": "What does print('Age: ' + str(3 + 4)) show?", "qa": "ماذا يعرض print('Age: ' + str(3 + 4))؟", "o": [["An error", "خطأ"], ["Age: 7", "Age: 7"], ["Age: 3 + 4", "Age: 3 + 4"], ["Age: 34", "Age: 34"]], "w": "The addition runs first, then str() makes it text.", "wa": "الجمع أولًا ثم str() تحوله إلى نص.", "a": 1}, {"q": "What does print(4 * 2 - 1) show?", "qa": "ماذا يعرض print(4 * 2 - 1)؟", "o": [["7", "7"], ["4", "4"], ["9", "9"], ["An error", "خطأ"]], "w": "Multiply first: 8, then subtract 1.", "wa": "الضرب أولًا: 8 ثم نطرح 1.", "a": 0}, {"q": "What does print(20 / 4) show?", "qa": "ماذا يعرض print(20 / 4)؟", "o": [["5", "5"], ["24", "24"], ["An error", "خطأ"], ["5.0", "5.0"]], "w": "Division gives a float, so the console shows 5.0.", "wa": "القسمة تعطي float، فتعرض الشاشة 5.0.", "a": 3}, {"q": "Which line joins a name variable and text correctly?", "qa": "أي سطر يلصق متغير name ونصًا بشكل صحيح؟", "o": [["print(Hi + name)", "print(Hi + name)"], ["print('Hi ' + name + 1)", "print('Hi ' + name + 1)"], ["print('Hi ' + name)", "print('Hi ' + name)"], ["print('Hi ' + 'name')", "print('Hi ' + 'name')"]], "w": "A bare variable name holds text here, so + joins the two.", "wa": "اسم المتغير بلا تنصيص يحمل نصًا، فـ + يلصق الاثنين.", "a": 2}, {"q": "What does print(type(15 / 5)) show?", "qa": "ماذا يعرض print(type(15 / 5))؟", "o": [["3.0", "3.0"], ["<class 'float'>", "<class 'float'>"], ["<class 'int'>", "<class 'int'>"], ["<class 'str'>", "<class 'str'>"]], "w": "Division gives a float even when the answer is whole.", "wa": "القسمة تعطي float حتى لو كان الناتج صحيحًا.", "a": 1}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa;
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
