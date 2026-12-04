@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 10 - Line breaks and loops | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 10 · Line breaks and loops</h1>
+<div class="h1ar">الفصل العاشر · تنسيق الكود والتكرار</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 32</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo Python course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "What does a colon at the end of an if line mean?", "qa": "ماذا تعني النقطتان في نهاية سطر if؟", "o": [["The block starts on the next line", "الكتلة تبدأ في السطر التالي"], ["The program ends", "البرنامج ينتهي"], ["The line is a comment", "السطر تعليق"], ["A loop starts", "حلقة تبدأ"]], "w": "The colon opens a block; the indented lines below belong to it.", "wa": "النقطتان تفتحان كتلة، والأسطر المُزاحة تحتهما تنتمي إليها.", "a": 0}, {"q": "What is indentation?", "qa": "ما هي الإزاحة؟", "o": [["A comment inside the code", "تعليق داخل الكود"], ["A blank line between blocks", "سطر فارغ بين الكتل"], ["The name of a variable", "اسم متغير"], ["Spaces that show the block", "مسافات تُظهر الكتلة"]], "w": "Indentation shifts the start of a line to the right to group lines.", "wa": "الإزاحة تنقل بداية السطر إلى اليمين لتجميع الأسطر.", "a": 3}, {"q": "Can a block sit on the same line as its if, like if x > 1: print('a')?", "qa": "هل يمكن أن تكون الكتلة في سطر if نفسه مثل if x > 1: print('a')؟", "o": [["Only inside a loop", "فقط داخل حلقة"], ["Only with numbers", "فقط مع الأرقام"], ["Yes, it runs, but it is harder to read", "نعم تعمل، لكنها أصعب قراءة"], ["No, it is a SyntaxError", "لا، إنها خطأ صياغة"]], "w": "Python allows it; the course style is a line break plus indentation.", "wa": "بايثون تسمح بها، وأسلوب المنهج كسر السطر مع الإزاحة.", "a": 2}, {"q": "What error appears when a block line has no indentation?", "qa": "ما الخطأ الذي يظهر عندما لا يكون سطر الكتلة مُزاحًا؟", "o": [["No error", "لا خطأ"], ["IndentationError", "IndentationError"], ["TypeError", "TypeError"], ["NameError", "NameError"]], "w": "Python expects an indented block after a colon.", "wa": "بايثون تتوقع كتلة مُزاحة بعد النقطتين.", "a": 1}, {"q": "Two lines in the same block start in different columns. What happens?", "qa": "سطران في الكتلة نفسها يبدآن في عمودين مختلفين. ماذا يحدث؟", "o": [["IndentationError", "IndentationError"], ["Both lines run", "السطران يعملان"], ["The second line is skipped silently", "السطر الثاني يُتجاهل بصمت"], ["A warning only", "تحذير فقط"]], "w": "One block must share one column.", "wa": "الكتلة الواحدة تشترك في عمود واحد.", "a": 0}, {"q": "What does for mean in for count in range(10):?", "qa": "ماذا تعني for في for count in range(10):؟", "o": [["A condition is checked", "يُفحص شرط"], ["A variable is deleted", "يُحذف متغير"], ["A function is defined", "تُعرَّف دالة"], ["A repetition starts here", "التكرار يبدأ هنا"]], "w": "for is the signal that a loop begins.", "wa": "‏for إشارة بدء الحلقة.", "a": 3}, {"q": "What is count in for count in range(10):?", "qa": "ما هو count في for count in range(10):؟", "o": [["The number of lines in the file", "عدد أسطر الملف"], ["A string", "نص"], ["A variable holding the current number", "متغير يحمل الرقم الحالي"], ["A keyword like for", "كلمة محجوزة مثل for"]], "w": "count is a normal variable, filled by the loop.", "wa": "‏count متغير عادي تملؤه الحلقة.", "a": 2}, {"q": "How many times does for i in range(10) repeat?", "qa": "كم مرة يتكرر for i in range(10)؟", "o": [["1", "1"], ["10", "10"], ["9", "9"], ["11", "11"]], "w": "range(10) hands over ten numbers: 0 to 9.", "wa": "‏range(10) يسلّم عشرة أرقام من 0 إلى 9.", "a": 1}, {"q": "Which numbers does range(10) hand over?", "qa": "أي أرقام يسلّمها range(10)؟", "o": [["0 to 9", "من 0 إلى 9"], ["1 to 10", "من 1 إلى 10"], ["0 to 10", "من 0 إلى 10"], ["1 to 9", "من 1 إلى 9"]], "w": "It starts at 0 and stops before 10.", "wa": "يبدأ من 0 ويتوقف قبل 10.", "a": 0}, {"q": "How many times does for i in range(3) repeat?", "qa": "كم مرة يتكرر for i in range(3)؟", "o": [["4", "4"], ["2", "2"], ["0", "0"], ["3", "3"]], "w": "0, 1, 2 is three numbers.", "wa": "0 و1 و2 ثلاثة أرقام.", "a": 3}, {"q": "How many times does for i in range(1, 3) repeat?", "qa": "كم مرة يتكرر for i in range(1, 3)؟", "o": [["1", "1"], ["4", "4"], ["2", "2"], ["3", "3"]], "w": "It gives 1 and 2 and stops before 3.", "wa": "يعطي 1 و2 ويتوقف قبل 3.", "a": 2}, {"q": "How many times does for i in range(2, 6) repeat?", "qa": "كم مرة يتكرر for i in range(2, 6)؟", "o": [["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"]], "w": "2, 3, 4, 5 is four numbers.", "wa": "2 و3 و4 و5 أربعة أرقام.", "a": 1}, {"q": "Is the last number of range(a, b) included?", "qa": "هل يُشمَل الرقم الأخير في range(a, b)؟", "o": [["No, it stops before b", "لا، يتوقف قبل b"], ["Yes, it includes b", "نعم، يشمل b"], ["Only when b is even", "فقط إذا كان b زوجيًا"], ["Only in for loops", "فقط في حلقات for"]], "w": "The end value is never reached.", "wa": "قيمة النهاية لا تُبلَغ أبدًا.", "a": 0}, {"q": "for count in range(3): print('warm'). How many lines print?", "qa": "‏for count in range(3): print('warm'). كم سطرًا يُطبع؟", "o": [["1", "1"], ["0", "0"], ["2", "2"], ["3", "3"]], "w": "Three numbers, three rounds, three prints.", "wa": "ثلاثة أرقام وثلاث دورات وثلاث طبعات.", "a": 3}, {"q": "Which loop prints warm 10 times?", "qa": "أي حلقة تطبع warm عشر مرات؟", "o": [["for count in range(9):", "for count in range(9):"], ["for count in range():", "for count in range():"], ["for count in range(10):", "for count in range(10):"], ["for count in range(1, 10):", "for count in range(1, 10):"]], "w": "range(10) repeats ten times.", "wa": "‏range(10) تكرر عشر مرات.", "a": 2}, {"q": "Which loop prints exactly twice?", "qa": "أي حلقة تطبع مرتين بالضبط؟", "o": [["for i in range(2, 5):", "for i in range(2, 5):"], ["for i in range(1, 3):", "for i in range(1, 3):"], ["for i in range(3):", "for i in range(3):"], ["for i in range(1, 4):", "for i in range(1, 4):"]], "w": "1 and 2 are the only numbers before 3.", "wa": "1 و2 هما الرقمان الوحيدان قبل 3.", "a": 1}, {"q": "What must follow the for line before the repeated code?", "qa": "ماذا يجب أن يتبع سطر for قبل الكود المتكرر؟", "o": [["An indented block", "كتلة مُزاحة"], ["A blank line", "سطر فارغ"], ["A comment", "تعليق"], ["Another for", "‏for أخرى"]], "w": "The repeated lines are indented under the for line.", "wa": "الأسطر المتكررة تُزاح تحت سطر for.", "a": 0}, {"q": "Does a for line need a colon?", "qa": "هل يحتاج سطر for إلى نقطتين؟", "o": [["No, never", "لا أبدًا"], ["Only with range", "فقط مع range"], ["Only inside if", "فقط داخل if"], ["Yes, always", "نعم دائمًا"]], "w": "Without the colon it is a SyntaxError.", "wa": "بدون النقطتين يكون خطأ صياغة.", "a": 3}, {"q": "Which line is correct?", "qa": "أي سطر صحيح؟", "o": [["for i range(3):", "for i range(3):"], ["for (i in range 3):", "for (i in range 3):"], ["for i in range(3):", "for i in range(3):"], ["for i in range(3)", "for i in range(3)"]], "w": "for, the variable, in, range(...) and the colon.", "wa": "‏for ثم المتغير ثم in ثم range(...) ثم النقطتان.", "a": 2}, {"q": "What happens to code after the loop that is not indented?", "qa": "ماذا يحدث للكود بعد الحلقة وغير المُزاح؟", "o": [["It repeats twice", "يتكرر مرتين"], ["Runs once, after the loop", "يعمل مرة بعد الحلقة"], ["It runs every round", "يعمل كل دورة"], ["It never runs", "لا يعمل أبدًا"]], "w": "Only the indented block repeats.", "wa": "الكتلة المُزاحة وحدها تتكرر.", "a": 1}, {"q": "for i in range(3): print(i) then print('done') unindented. What is printed?", "qa": "‏for i in range(3): print(i) ثم print('done') بلا إزاحة. ماذا يُطبع؟", "o": [["0 1 2 then done", "0 1 2 ثم done"], ["done three times", "done ثلاث مرات"], ["0 1 2 done three times", "0 1 2 ثم done ثلاث مرات"], ["Nothing", "لا شيء"]], "w": "The loop prints 0, 1, 2, then the unindented line prints once.", "wa": "الحلقة تطبع 0 و1 و2، ثم السطر غير المُزاح يطبع مرة.", "a": 0}, {"q": "Who changes count from 0 to 1 to 2 in a for loop?", "qa": "من يغيّر count من 0 إلى 1 إلى 2 في حلقة for؟", "o": [["You must write count = count + 1", "يجب أن تكتب count = count + 1"], ["range changes the variable name", "‏range تغيّر اسم المتغير"], ["print does it", "‏print يفعلها"], ["The loop does it by itself", "الحلقة تفعلها تلقائيًا"]], "w": "A for loop moves to the next number on its own.", "wa": "حلقة for تنتقل إلى الرقم التالي تلقائيًا.", "a": 3}, {"q": "What does count += 1 do?", "qa": "ماذا تفعل count += 1؟", "o": [["Sets count to 0", "تجعل count = 0"], ["Prints count", "تطبع count"], ["Adds 1 to count", "تضيف 1 إلى count"], ["Compares count with 1", "تقارن count بـ 1"]], "w": "It is short for count = count + 1.", "wa": "إنها اختصار count = count + 1.", "a": 2}, {"q": "What does range() with no number do?", "qa": "ماذا يفعل range() بلا رقم؟", "o": [["Prints nothing", "لا يطبع شيئًا"], ["Raises a TypeError", "يعطي TypeError"], ["Repeats once", "يكرر مرة"], ["Repeats forever", "يكرر بلا نهاية"]], "w": "range needs at least one number.", "wa": "‏range تحتاج رقمًا واحدًا على الأقل.", "a": 1}, {"q": "What error comes from mixing a Tab on one line and spaces on the next?", "qa": "ما الخطأ الناتج عن خلط Tab في سطر ومسافات في التالي؟", "o": [["TabError", "TabError"], ["NameError", "NameError"], ["ValueError", "ValueError"], ["No error", "لا خطأ"]], "w": "Python refuses mixed tabs and spaces in one block.", "wa": "بايثون ترفض خلط tab والمسافات في كتلة واحدة.", "a": 0}, {"q": "Which habit keeps blocks correct?", "qa": "أي عادة تحفظ الكتل صحيحة؟", "o": [["One space everywhere", "مسافة واحدة في كل مكان"], ["A Tab on some lines", "‏Tab في بعض الأسطر"], ["No spaces at all", "بلا مسافات"], ["Same spaces on every line", "المسافات نفسها في كل سطر"]], "w": "One column, one block.", "wa": "عمود واحد، كتلة واحدة.", "a": 3}, {"q": "The say-it-ten-times game prints warm 10 times. Which program is shortest?", "qa": "لعبة «قلها عشر مرات» تطبع warm عشر مرات. أي برنامج أقصر؟", "o": [["One long print with ten words", "‏print واحدة بعشر كلمات"], ["A while loop", "حلقة while"], ["Two lines with for", "سطران باستخدام for"], ["Ten print lines", "عشر جمل print"]], "w": "Two lines replace ten prints.", "wa": "سطران يغنيان عن عشر جمل.", "a": 2}, {"q": "Why is a line break after the colon better than one long line?", "qa": "لماذا كسر السطر بعد النقطتين أفضل من سطر طويل؟", "o": [["Python requires it always", "بايثون تشترطه دائمًا"], ["It shows where the block starts", "يُظهر أين تبدأ الكتلة"], ["It runs faster", "يعمل أسرع"], ["It uses less memory", "يستهلك ذاكرة أقل"]], "w": "It is for the reader, not for the computer.", "wa": "هو للقارئ لا للحاسوب.", "a": 1}, {"q": "for i in range(100): print('x'). How many x?", "qa": "‏for i in range(100): print('x'). كم x؟", "o": [["100", "100"], ["99", "99"], ["101", "101"], ["1", "1"]], "w": "range(100) repeats a hundred times.", "wa": "‏range(100) تكرر مئة مرة.", "a": 0}, {"q": "Which program prints deer 5 times using two lines?", "qa": "أي برنامج يطبع deer خمس مرات بسطرين؟", "o": [["print('deer') five times", "‏print('deer') خمس مرات"], ["for i in range(1, 5): print('deer')", "‏for i in range(1, 5): print('deer')"], ["range(5): print('deer')", "‏range(5): print('deer')"], ["for i in range(5)", "‏for i in range(5)"]], "w": "range(5) repeats five times.", "wa": "‏range(5) تكرر خمس مرات.", "a": 3}, {"q": "What is a loop?", "qa": "ما هي الحلقة؟", "o": [["A comment block", "كتلة تعليقات"], ["A type of variable", "نوع من المتغيرات"], ["Repeating the same block", "تكرار الكتلة نفسها"], ["A way to store numbers", "طريقة لتخزين الأرقام"]], "w": "A loop repeats processing without repeating the code.", "wa": "الحلقة تكرر المعالجة دون تكرار الكود.", "a": 2}, {"q": "In for i in range(4): print(i), what is the last number printed?", "qa": "في for i in range(4): print(i) ما آخر رقم يُطبع؟", "o": [["5", "5"], ["3", "3"], ["4", "4"], ["0", "0"]], "w": "The numbers are 0, 1, 2, 3, so 3 is last.", "wa": "الأرقام 0 و1 و2 و3، فآخرها 3.", "a": 1}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa;
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
