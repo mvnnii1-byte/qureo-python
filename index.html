@@ -1,14 +1,58 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Qureo Python - Practice Questions</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1b1f24;background:#fff;line-height:1.55}
-main{max-width:860px;margin:0 auto;padding:28px 20px 70px}
-h1{font-size:26px;margin:0 0 4px}h2{font-size:19px;margin:34px 0 10px;border-bottom:2px solid #1b1f24;padding-bottom:6px}
-p.sub{color:#5a6472;margin:0 0 20px;font-size:14px}
-a{color:#0b57d0}
-ul.nav{list-style:none;padding:0;margin:0}ul.nav li{margin:6px 0}
-.q{margin:0 0 20px;padding:0 0 16px;border-bottom:1px solid #e3e6ea}
-.qt{font-weight:600;margin:0 0 2px}.qa{color:#5a6472;font-size:14px;margin:0 0 6px;direction:rtl}
-ol.opts{margin:0;padding-left:26px}ol.opts li{margin:2px 0}
-details{margin-top:6px}summary{cursor:pointer;color:#0b57d0;font-size:14px}
-.ans{background:#f1f7f1;border-left:4px solid #2e7d32;padding:8px 12px;margin-top:6px;font-size:14px}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#f2f4f7;padding:1px 4px;border-radius:3px}
-footer{margin-top:40px;color:#8a94a3;font-size:13px;border-top:1px solid #e3e6ea;padding-top:12px}
-@media print{details{display:block}details>summary{display:none}}</style></head><body><main><h1>Qureo Python - Practice Questions</h1><p class="sub">One page per chapter. Every question has its answer on the same page.</p><h2>Chapters</h2><ul class="nav"><li><a href="ch01.html">Chapter 1 - Introduction to Python</a> <span style="color:#5a6472">(30 questions)</span></li></ul><footer>Qureo Python course · practice questions</footer></main></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qureo Python - Practice Quizzes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Qureo Python · Practice Quizzes</h1>
+<div class="h1ar">اختبارات تدريبية · دورة بايثون</div></div>
+<div class="card"><p style="margin:0 0 12px;color:#4a5468;font-size:14px">
+One quiz per chapter. Every question is in English and Arabic, you answer one at a time, you see right or wrong immediately, and your score shows at the end.<br>
+<span style="direction:rtl;display:block;margin-top:6px;font-family:'Noto Sans Arabic',system-ui">اختبار لكل فصل. كل سؤال بالإنجليزية والعربية، تجيب سؤالًا واحدًا في كل مرة، وتظهر لك الإجابة الصحيحة أو الخطأ فورًا، ثم تظهر نتيجتك في النهاية.</span></p>
+<ul style="list-style:none;padding:0;margin:0;font-size:16px">
+<li style="padding:10px 0;border-top:1px solid #e3e6ec"><a href="ch01.html" style="color:#2f6bff;text-decoration:none;font-weight:600">Chapter 1 · Introduction to Python</a>
+<div style="font-size:13px;color:#6b7488">30 questions · الفصل الأول: ٣٠ سؤالًا</div></li>
+</ul></div>
+<footer>Qureo Python course · practice quizzes</footer>
+</div></body></html>
