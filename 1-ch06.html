@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 6 - If-else statements | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 6 · If-else statements</h1>
+<div class="h1ar">الفصل السادس · جملة if-else</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 30</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo Python course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "When does the else block run?", "qa": "متى تُنفَّذ كتلة else؟", "o": [["When the condition is False", "عندما يكون الشرط False"], ["When the condition is True", "عندما يكون الشرط True"], ["Always, after every if", "دائمًا بعد كل if"], ["Only the first time", "في المرة الأولى فقط"]], "w": "else is the plan for the False answer.", "wa": "‏else هي خطة جواب False.", "a": 0}, {"q": "Which line is a correct else?", "qa": "أي سطر else صحيح؟", "o": [["else", ""], ["else condition:", ""], ["else =:", ""], ["else:", ""]], "w": "else takes a colon and nothing else on the line.", "wa": "‏else تحتاج نقطتين فقط على السطر.", "a": 3}, {"q": "Where does else start?", "qa": "أين تبدأ else؟", "o": [["Anywhere on the page", "في أي مكان في الصفحة"], ["At the end of the program", "في نهاية البرنامج"], ["In the same column as if", "في العمود نفسه الذي تبدأ فيه if"], ["Indented four spaces under if", "مُزاحة أربع مسافات تحت if"]], "w": "else lines up with the if it belongs to.", "wa": "‏else تصطف مع if التي تتبعها.", "a": 2}, {"q": "How many of the two blocks run in one if-else?", "qa": "كم كتلة تُنفَّذ من الكتلتين في if-else واحدة؟", "o": [["As many as fit", "ما يتّسع له المكان"], ["Exactly one", "واحدة فقط"], ["Both", "الاثنتان"], ["None", "لا واحدة"]], "w": "True runs the if block, False runs the else block.", "wa": "‏True تنفّذ كتلة if، و False تنفّذ كتلة else.", "a": 1}, {"q": "books = 80 in the badge if-else program. What prints?", "qa": "‏books = 80 في برنامج الشارة. ماذا يُطبع؟", "o": [["Let's try a little more", "Let's try a little more"], ["Reading Champion Badge", "Reading Champion Badge"], ["Both messages", "الرسالتان"], ["Nothing", "لا شيء"]], "w": "80 is not 100, so the else message prints.", "wa": "‏80 ليست 100، لذا تُطبع رسالة else.", "a": 0}, {"q": "cookie = 10 in the snack box program. What prints?", "qa": "‏cookie = 10 في برنامج صندوق البسكويت. ماذا يُطبع؟", "o": [["Let's go buy some", "Let's go buy some"], ["Nothing", "لا شيء"], ["10", "10"], ["There are still some left", "There are still some left"]], "w": "10 is not 0, so the else branch runs.", "wa": "‏10 ليست 0، لذا يعمل فرع else.", "a": 3}, {"q": "Rick's chemistry program printed 'No worksheet' for chem = 28 because...", "qa": "برنامج ريك للكيمياء طبع «No worksheet» مع chem = 28 لأن...", "o": [["else was missing", "‏else ناقصة"], ["28 is not a number", "‏28 ليست رقمًا"], ["the condition was chem == 40 instead of chem <= 40", "الشرط كان chem == 40 بدلًا من chem <= 40"], ["print was misspelled", "‏print مكتوبة خطأ"]], "w": "== asks about exactly 40; <= asks about 40 or less.", "wa": "‏== تسأل عن 40 بالضبط، و <= عن 40 أو أقل.", "a": 2}, {"q": "Which operator means 'less than or equal to'?", "qa": "أي عامل يعني «أصغر أو يساوي»؟", "o": [["=>", "=>"], ["<=", "<="], ["=<", "=<"], ["<", "<"]], "w": "The equals sign always comes second.", "wa": "علامة يساوي تأتي دائمًا ثانية.", "a": 1}, {"q": "chem = 40 with if chem <= 40. Which message appears?", "qa": "‏chem = 40 مع الشرط chem <= 40. أي رسالة تظهر؟", "o": [["Practice worksheet", "Practice worksheet"], ["No worksheet", "No worksheet"], ["Nothing", "لا شيء"], ["An error", "خطأ"]], "w": "40 is equal to 40, so the condition is True.", "wa": "‏40 تساوي 40، لذا الشرط True.", "a": 0}, {"q": "chem = 55 with the same program. Which message appears?", "qa": "‏chem = 55 مع البرنامج نفسه. أي رسالة تظهر؟", "o": [["Practice worksheet", "Practice worksheet"], ["Both", "الاثنتان"], ["An error", "خطأ"], ["No worksheet", "No worksheet"]], "w": "55 is above 40, so the else branch runs.", "wa": "‏55 أكبر من 40، لذا يعمل فرع else.", "a": 3}, {"q": "Which line gives a SyntaxError?", "qa": "أي سطر يعطي SyntaxError؟", "o": [["if books == 100:", ""], ["print(books)", ""], ["else books == 100:", ""], ["else:", ""]], "w": "else never takes a condition.", "wa": "‏else لا تأخذ شرطًا أبدًا.", "a": 2}, {"q": "What does the colon after else do?", "qa": "ماذا تفعل النقطتان بعد else؟", "o": [["It prints a line", "تطبع سطرًا"], ["It opens the else block", "تفتح كتلة else"], ["It ends the program", "تنهي البرنامج"], ["It compares two values", "تقارن قيمتين"]], "w": "Colon plus indentation define the block.", "wa": "النقطتان مع الإزاحة تحدّدان الكتلة.", "a": 1}, {"q": "How far must the line under else be indented?", "qa": "كم يجب إزاحة السطر الذي يلي else؟", "o": [["Four spaces, the same as under if", "أربع مسافات، مثل السطر الذي يلي if"], ["Anywhere on the line", "في أي موضع من السطر"], ["Not at all", "بلا إزاحة"], ["Ten spaces always", "عشر مسافات دائمًا"]], "w": "Both blocks use one indent level.", "wa": "الكتلتان تستخدمان مستوى إزاحة واحدًا.", "a": 0}, {"q": "score = 50 with if score >= 50: print('Pass') else: print('Fail'). What prints?", "qa": "‏score = 50 مع if score >= 50: print('Pass') else: print('Fail'). ماذا يُطبع؟", "o": [["Fail", "Fail"], ["True", "True"], ["An error", "خطأ"], ["Pass", "Pass"]], "w": "50 is greater than or equal to 50.", "wa": "‏50 أكبر أو تساوي 50.", "a": 3}, {"q": "score = 49 with the same program. What prints?", "qa": "‏score = 49 مع البرنامج نفسه. ماذا يُطبع؟", "o": [["Nothing", "لا شيء"], ["An error", "خطأ"], ["Fail", "Fail"], ["Pass", "Pass"]], "w": "The condition is False, so else runs.", "wa": "الشرط False، لذا تعمل else.", "a": 2}, {"q": "What is the opposite of == ?", "qa": "ما عكس == ؟", "o": [["=", "="], ["!=", "!="], ["=>", "=>"], ["<>", "<>"]], "w": "!= asks whether two values differ.", "wa": "‏!= تسأل هل القيمتان مختلفتان.", "a": 1}, {"q": "Can an else appear without an if?", "qa": "هل يمكن أن تظهر else بدون if؟", "o": [["No, else always belongs to an if", "لا، else تتبع if دائمًا"], ["Yes, on its own", "نعم وحدها"], ["Yes, with a condition", "نعم مع شرط"], ["Only at the end of a file", "فقط في نهاية الملف"]], "w": "else has no meaning without the question above it.", "wa": "‏else بلا معنى بدون السؤال الذي قبلها.", "a": 0}, {"q": "books = 100 in the badge program. What prints?", "qa": "‏books = 100 في برنامج الشارة. ماذا يُطبع؟", "o": [["Let's try a little more", "Let's try a little more"], ["Nothing", "لا شيء"], ["Both messages", "الرسالتان"], ["Reading Champion Badge", "Reading Champion Badge"]], "w": "The condition is True, so the if block runs and else is skipped.", "wa": "الشرط True، فتعمل كتلة if وتُتجاهل else.", "a": 3}, {"q": "What is wrong with if books == 100: / print('x') / else: / print('y') with no indents?", "qa": "ما الخطأ في if books == 100: ثم print('x') ثم else: ثم print('y') بلا إزاحة؟", "o": [["else needs a condition", "‏else تحتاج شرطًا"], ["print needs quotes", "‏print تحتاج اقتباسًا"], ["Neither print line is inside its block", "لا سطر print داخل كتلته"], ["Nothing is wrong", "لا شيء"]], "w": "Indentation is what puts a line inside a block.", "wa": "الإزاحة هي التي تضع السطر داخل الكتلة.", "a": 2}, {"q": "Why is else useful?", "qa": "لماذا تكون else مفيدة؟", "o": [["It prints on its own", "لأنها تطبع تلقائيًا"], ["It gives the False case its own plan", "لأنها تعطي حالة False خطة خاصة"], ["It deletes lines of code", "لأنها تحذف أسطرًا"], ["It makes the computer faster", "لأنها تسرّع الحاسوب"]], "w": "Without else the False case does nothing at all.", "wa": "بدون else لا تفعل حالة False شيئًا.", "a": 1}, {"q": "A program prints the wrong message. What should you check first?", "qa": "برنامج يطبع الرسالة الخطأ. ماذا تفحص أولًا؟", "o": [["The condition and its operator", "الشرط وعامله"], ["The font size", "حجم الخط"], ["The variable name length", "طول اسم المتغير"], ["The number of print calls", "عدد نداءات print"]], "w": "A wrong branch almost always means a wrong condition.", "wa": "الفرع الخطأ يعني عادة شرطًا خطأ.", "a": 0}, {"q": "books = 100, then print(books == 100). What appears?", "qa": "‏books = 100 ثم print(books == 100). ماذا يظهر؟", "o": [["100", "100"], ["books", "books"], ["False", "False"], ["True", "True"]], "w": "Printing the condition shows what the computer decided.", "wa": "طباعة الشرط تُظهر قرار الحاسوب.", "a": 3}, {"q": "What must follow else?", "qa": "ماذا يجب أن يتبع else؟", "o": [["A semicolon", "فاصلة منقوطة"], ["Nothing at all", "لا شيء"], ["A colon and an indented block", "نقطتان وكتلة مُزاحة"], ["A condition", "شرطًا"]], "w": "Colon first, then the indented lines.", "wa": "النقطتان أولًا ثم الأسطر المُزاحة.", "a": 2}, {"q": "lucky = 777 with if lucky == 777: print('Lucky') else: print('Try again'). What prints?", "qa": "‏lucky = 777 مع if lucky == 777: print('Lucky') else: print('Try again'). ماذا يُطبع؟", "o": [["Nothing", "لا شيء"], ["Lucky", "Lucky"], ["Try again", "Try again"], ["Both", "الاثنان"]], "w": "777 equals 777, so the if branch runs.", "wa": "‏777 تساوي 777، فتعمل كتلة if.", "a": 1}, {"q": "lucky = 100 with the same program. What prints?", "qa": "‏lucky = 100 مع البرنامج نفسه. ماذا يُطبع؟", "o": [["Try again", "Try again"], ["Lucky", "Lucky"], ["100", "100"], ["An error", "خطأ"]], "w": "100 is not 777, so else runs.", "wa": "‏100 ليست 777، لذا تعمل else.", "a": 0}, {"q": "chem = 28 and the condition is chem == 40. Which branch runs?", "qa": "‏chem = 28 والشرط chem == 40. أي فرع يعمل؟", "o": [["The if branch", "فرع if"], ["Both branches", "الفرعان"], ["Neither branch", "لا فرع منهما"], ["The else branch", "فرع else"]], "w": "28 is not 40, so the question answers False.", "wa": "‏28 ليست 40، فالجواب False.", "a": 3}, {"q": "Why does the chemistry program need <= instead of ==?", "qa": "لماذا يحتاج برنامج الكيمياء <= بدلًا من ==؟", "o": [["Because <= runs faster", "لأن <= أسرع"], ["Because else requires it", "لأن else تطلبها"], ["Because 28 is below 40, not equal to it", "لأن 28 أقل من 40 وليست مساوية لها"], ["Because == works only with text", "لأن == تعمل مع النصوص فقط"]], "w": "The rule is about 40 or less, not exactly 40.", "wa": "القاعدة عن 40 أو أقل، لا عن 40 بالضبط.", "a": 2}, {"q": "Which line belongs to the else block?", "qa": "أي سطر يتبع كتلة else؟", "o": [["The line before if", "السطر الذي قبل if"], ["The indented line right after else:", "السطر المُزاح الذي يلي else: مباشرة"], ["The else line itself", "سطر else نفسه"], ["The if line", "سطر if"]], "w": "The block starts on the next indented line.", "wa": "تبدأ الكتلة من السطر المُزاح التالي.", "a": 1}, {"q": "What does an if-else statement always do?", "qa": "ماذا تفعل جملة if-else دائمًا؟", "o": [["It chooses one of two blocks", "تختار واحدة من كتلتين"], ["It repeats a block", "تكرر كتلة"], ["It prints twice", "تطبع مرتين"], ["It stops the program", "توقف البرنامج"]], "w": "One decision, two roads, one of them taken.", "wa": "قرار واحد وطريقان، ويُسلك أحدهما.", "a": 0}, {"q": "In if books == 100: which part is the conditional expression?", "qa": "في if books == 100: أي جزء هو التعبير الشرطي؟", "o": [["if", "if"], ["the colon", "النقطتان"], ["else", "else"], ["books == 100", "books == 100"]], "w": "The expression is the question between if and the colon.", "wa": "التعبير هو السؤال بين if والنقطتين.", "a": 3}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa;
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
