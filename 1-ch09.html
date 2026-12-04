@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 9 - Logical operators | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 9 · Logical operators</h1>
+<div class="h1ar">الفصل التاسع · العوامل المنطقية</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 32</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo Python course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "What does the keyword and mean between two conditions?", "qa": "ماذا تعني الكلمة and بين شرطين؟", "o": [["Both conditions must be true", "يجب أن يكون الشرطان صحيحين"], ["At least one is true", "يكفي أن يكون أحدهما صحيحًا"], ["Neither is true", "لا أحدهما صحيح"], ["Only the first matters", "الأول فقط يهم"]], "w": "and means both sides must be True.", "wa": "‏and تعني أن الطرفين يجب أن يكونا True.", "a": 0}, {"q": "What does the keyword or mean between two conditions?", "qa": "ماذا تعني الكلمة or بين شرطين؟", "o": [["Both conditions are true", "يجب أن يكون الشرطان صحيحين"], ["The conditions are equal", "الشرطان متساويان"], ["The second one is ignored", "الثاني يُتجاهل"], ["At least one condition is true", "يكفي أن يكون أحد الشرطين صحيحًا"]], "w": "or needs one True; it does not need both.", "wa": "‏or تحتاج True واحدة ولا تشترط الاثنتين.", "a": 3}, {"q": "True and False evaluates to what?", "qa": "ما نتيجة True and False؟", "o": [["An error", "خطأ"], ["None", "None"], ["False", "False"], ["True", "True"]], "w": "One side is False, so and gives False.", "wa": "أحد الطرفين False، فـ and تعطي False.", "a": 2}, {"q": "True and True evaluates to what?", "qa": "ما نتيجة True and True؟", "o": [["An error", "خطأ"], ["True", "True"], ["False", "False"], ["2", "2"]], "w": "Both sides are True, so and gives True.", "wa": "الطرفان True، فـ and تعطي True.", "a": 1}, {"q": "True or False evaluates to what?", "qa": "ما نتيجة True or False؟", "o": [["True", "True"], ["False", "False"], ["None", "None"], ["An error", "خطأ"]], "w": "One side is True, which is all or needs.", "wa": "طرف واحد True، وهذا كل ما تحتاجه or.", "a": 0}, {"q": "False or False evaluates to what?", "qa": "ما نتيجة False or False؟", "o": [["True", "True"], ["An error", "خطأ"], ["0", "0"], ["False", "False"]], "w": "No side is True, so or gives False.", "wa": "لا طرف True، فـ or تعطي False.", "a": 3}, {"q": "people = 3, points = 3500, if people >= 2 and points >= 3000: print('Save 20%'). What prints?", "qa": "‏people = 3 و points = 3500 مع if people >= 2 and points >= 3000: print('Save 20%'). ماذا يُطبع؟", "o": [["Save 10%", "Save 10%"], ["An error", "خطأ"], ["Save 20%", "Save 20%"], ["Nothing", "لا شيء"]], "w": "Both conditions are true, so the print runs.", "wa": "الشرطان صحيحان، فيعمل print.", "a": 2}, {"q": "people = 3, points = 2500 with the same and condition. What prints?", "qa": "‏people = 3 و points = 2500 مع شرط and نفسه. ماذا يُطبع؟", "o": [["False", "False"], ["Nothing", "لا شيء"], ["Save 20%", "Save 20%"], ["Save 10%", "Save 10%"]], "w": "points fails 3000, so and is False and nothing prints.", "wa": "‏points أقل من 3000، فـ and تعطي False ولا شيء يُطبع.", "a": 1}, {"q": "people = 3, points = 2500, if people >= 2 or points >= 3000: print('Save 10%'). What prints?", "qa": "‏people = 3 و points = 2500 مع if people >= 2 or points >= 3000: print('Save 10%'). ماذا يُطبع؟", "o": [["Save 10%", "Save 10%"], ["Nothing", "لا شيء"], ["Save 20%", "Save 20%"], ["An error", "خطأ"]], "w": "people alone satisfies or, so the discount prints.", "wa": "‏people وحدها تكفي لـ or، فيُطبع الخصم.", "a": 0}, {"q": "people = 1, points = 5000 with the or condition. What prints?", "qa": "‏people = 1 و points = 5000 مع شرط or. ماذا يُطبع؟", "o": [["Nothing", "لا شيء"], ["Save 20%", "Save 20%"], ["False", "False"], ["Save 10%", "Save 10%"]], "w": "points satisfies or even though people does not.", "wa": "‏points تحقق or رغم أن people لم تتحقق.", "a": 3}, {"q": "people = 1, points = 1000 with the or condition. What prints?", "qa": "‏people = 1 و points = 1000 مع شرط or. ماذا يُطبع؟", "o": [["Save 20%", "Save 20%"], ["True", "True"], ["Nothing", "لا شيء"], ["Save 10%", "Save 10%"]], "w": "Neither side is true, so or is False.", "wa": "لا طرف متحقق، فـ or تعطي False.", "a": 2}, {"q": "age = 15, if age <= 12 or age >= 65: print('Save 30%'). What happens?", "qa": "‏age = 15 مع if age <= 12 or age >= 65: print('Save 30%'). ماذا يحدث؟", "o": [["15 prints", "يُطبع 15"], ["Nothing prints", "لا شيء يُطبع"], ["Save 30% prints", "يُطبع Save 30%"], ["An error", "خطأ"]], "w": "15 is neither 12 or under nor 65 or over.", "wa": "‏15 ليست 12 أو أقل ولا 65 أو أكثر.", "a": 1}, {"q": "age = 10 with the kids/seniors condition. What prints?", "qa": "‏age = 10 مع شرط الأطفال وكبار السن. ماذا يُطبع؟", "o": [["Save 30%", "Save 30%"], ["Nothing", "لا شيء"], ["False", "False"], ["Save 20%", "Save 20%"]], "w": "10 is 12 or under, so or is true.", "wa": "‏10 هي 12 أو أقل، فـ or صحيحة.", "a": 0}, {"q": "age = 70 with the kids/seniors condition. What prints?", "qa": "‏age = 70 مع شرط الأطفال وكبار السن. ماذا يُطبع؟", "o": [["Nothing", "لا شيء"], ["True", "True"], ["An error", "خطأ"], ["Save 30%", "Save 30%"]], "w": "70 is 65 or over, so the second side of or wins.", "wa": "‏70 هي 65 أو أكثر، فالطرف الثاني من or يتحقق.", "a": 3}, {"q": "people = 2, points = 3500, if people >= 2 and points >= 3000: print('Get an eco bag'). What prints?", "qa": "‏people = 2 و points = 3500 مع if people >= 2 and points >= 3000: print('Get an eco bag'). ماذا يُطبع؟", "o": [["An error", "خطأ"], ["Save 20%", "Save 20%"], ["Get an eco bag", "Get an eco bag"], ["Nothing", "لا شيء"]], "w": "2 >= 2 and 3500 >= 3000 are both true.", "wa": "‏2 >= 2 و 3500 >= 3000 كلتاهما صحيحة.", "a": 2}, {"q": "people = 2, points = 2000 with the eco bag and condition. What prints?", "qa": "‏people = 2 و points = 2000 مع شرط and لجائزة الحقيبة. ماذا يُطبع؟", "o": [["An error", "خطأ"], ["Nothing", "لا شيء"], ["Get an eco bag", "Get an eco bag"], ["False", "False"]], "w": "points 2000 fails, and needs both.", "wa": "‏points = 2000 غير كافية، و and تشترط الاثنتين.", "a": 1}, {"q": "In how many of the four A/B cases is A and B true?", "qa": "في كم حالة من الحالات الأربع لـ A و B تكون A and B صحيحة؟", "o": [["One case", "حالة واحدة"], ["Two cases", "حالتان"], ["Three cases", "ثلاث حالات"], ["Four cases", "أربع حالات"]], "w": "Only True/True makes and true.", "wa": "‏True/True وحدها تجعل and صحيحة.", "a": 0}, {"q": "In how many of the four A/B cases is A or B true?", "qa": "في كم حالة من الحالات الأربع لـ A و B تكون A or B صحيحة؟", "o": [["One case", "حالة واحدة"], ["Two cases", "حالتان"], ["Four cases", "أربع حالات"], ["Three cases", "ثلاث حالات"]], "w": "Only False/False makes or false.", "wa": "‏False/False وحدها تجعل or خاطئة.", "a": 3}, {"q": "Which operator fits 'both condition 1 and condition 2 are true'?", "qa": "أي عامل يناسب «الشرطان معًا صحيحان»؟", "o": [["not", "not"], ["else", "else"], ["and", "and"], ["or", "or"]], "w": "Both is the keyword for and.", "wa": "كلمة «both» مفتاح and.", "a": 2}, {"q": "Which operator fits 'at least one of the conditions is true'?", "qa": "أي عامل يناسب «أحد الشرطين على الأقل صحيح»؟", "o": [["elif", "elif"], ["or", "or"], ["and", "and"], ["not", "not"]], "w": "At least one is the keyword for or.", "wa": "كلمة «at least one» مفتاح or.", "a": 1}, {"q": "Can one if use three conditions, like a >= 1 and b >= 2 and c >= 3?", "qa": "هل يمكن أن تستخدم if ثلاثة شروط مثل a >= 1 and b >= 2 and c >= 3؟", "o": [["Yes, chain as many as needed", "نعم، اربط بقدر ما تحتاج"], ["No, only two", "لا، اثنان فقط"], ["Only with or", "فقط مع or"], ["Only inside a loop", "فقط داخل حلقة"]], "w": "Each and/or joins another condition.", "wa": "كل and أو or تضيف شرطًا آخر.", "a": 0}, {"q": "Which line is a correct Python condition?", "qa": "أي سطر شرط صحيح في بايثون؟", "o": [["if people >= 2 && points >= 3000:", "if people >= 2 && points >= 3000:"], ["if people >= 2 and points >= 3000", "if people >= 2 and points >= 3000"], ["if people >= 2 and points >= 3000 then:", "if people >= 2 and points >= 3000 then:"], ["if people >= 2 and points >= 3000:", "if people >= 2 and points >= 3000:"]], "w": "Python uses the word and and needs the colon.", "wa": "بايثون تستخدم كلمة and وتحتاج النقطتين.", "a": 3}, {"q": "What is wrong with if points = 3000 and people = 2:", "qa": "ما الخطأ في if points = 3000 and people = 2:", "o": [["and cannot be used twice", "لا يمكن استخدام and مرتين"], ["The order is wrong", "الترتيب خطأ"], ["= assigns; a condition needs ==", "العلامة = تُسنِد، والشرط يحتاج =="], ["Nothing is wrong", "لا شيء"]], "w": "Comparisons inside if need ==, not =.", "wa": "المقارنة داخل if تحتاج == لا =.", "a": 2}, {"q": "x = 7, if x > 5 and x < 10: print('inside'). What prints?", "qa": "‏x = 7 مع if x > 5 and x < 10: print('inside'). ماذا يُطبع؟", "o": [["7", "7"], ["inside", "inside"], ["Nothing", "لا شيء"], ["An error", "خطأ"]], "w": "7 is above 5 and below 10, so both sides hold.", "wa": "‏7 أكبر من 5 وأصغر من 10، فالطرفان صحيحان.", "a": 1}, {"q": "x = 12 with the same condition (x > 5 and x < 10). What prints?", "qa": "‏x = 12 مع الشرط نفسه (x > 5 and x < 10). ماذا يُطبع؟", "o": [["Nothing", "لا شيء"], ["inside", "inside"], ["False", "False"], ["An error", "خطأ"]], "w": "12 fails x < 10, so and is false.", "wa": "‏12 تفشل في x < 10، فـ and خاطئة.", "a": 0}, {"q": "Which condition is true only when a number is 1, 2 or 3?", "qa": "أي شرط يكون صحيحًا فقط عندما يكون الرقم 1 أو 2 أو 3؟", "o": [["n == 1 and n == 2 and n == 3", "n == 1 and n == 2 and n == 3"], ["n == 1 and n == 3", "n == 1 and n == 3"], ["n > 1 and n < 3", "n > 1 and n < 3"], ["n == 1 or n == 2 or n == 3", "n == 1 or n == 2 or n == 3"]], "w": "A number is one of several values, so join with or.", "wa": "الرقم واحد من قيم متعددة، فنجمع بـ or.", "a": 3}, {"q": "Why can a condition like n == 1 and n == 2 never be true?", "qa": "لماذا لا يمكن أن يكون الشرط n == 1 and n == 2 صحيحًا أبدًا؟", "o": [["It needs or inside", "تحتاج or في الداخل"], ["It needs brackets", "تحتاج أقواسًا"], ["A number cannot be 1 and 2 at once", "الرقم لا يكون 1 و 2 في الوقت نفسه"], ["and is broken", "‏and معطوبة"]], "w": "and demands both sides at the same moment.", "wa": "‏and تشترط الطرفين في اللحظة نفسها.", "a": 2}, {"q": "What does Python do in False and print('hi')?", "qa": "ماذا يفعل بايثون في False and print('hi')؟", "o": [["Crashes", "يتوقف بخطأ"], ["Prints nothing, the right side is skipped", "لا يطبع شيئًا، والطرف الأيمن يُتجاهل"], ["Prints hi", "يطبع hi"], ["Prints False", "يطبع False"]], "w": "and stops as soon as the left side is False.", "wa": "‏and تتوقف بمجرد أن يكون الطرف الأيسر False.", "a": 1}, {"q": "What does Python do in True or print('hi')?", "qa": "ماذا يفعل بايثون في True or print('hi')؟", "o": [["Prints nothing, the right side is skipped", "لا يطبع شيئًا، والطرف الأيمن يُتجاهل"], ["Prints hi", "يطبع hi"], ["Prints True", "يطبع True"], ["Crashes", "يتوقف بخطأ"]], "w": "or is already satisfied, so the right side is not evaluated.", "wa": "‏or تحققت، فلا يُقيَّم الطرف الأيمن.", "a": 0}, {"q": "Does the order of the two sides change the result of and?", "qa": "هل يغيّر ترتيب الطرفين نتيجة and؟", "o": [["Yes, always", "نعم، دائمًا"], ["Only with numbers", "فقط مع الأرقام"], ["Only inside loops", "فقط داخل الحلقات"], ["No, the result is the same", "لا، النتيجة نفسها"]], "w": "a and b equals b and a for truth values.", "wa": "‏a and b تساوي b and a في القيم المنطقية.", "a": 3}, {"q": "What is the difference between and and or?", "qa": "ما الفرق بين and و or؟", "o": [["They are the same", "متطابقتان"], ["or is for numbers only", "‏or للأرقام فقط"], ["and needs both true, or needs one", "‏and تشترط الاثنين، و or تكفيها واحدة"], ["and needs one, or needs both", "‏and تكفيها واحدة، و or تشترط الاثنين"]], "w": "and is stricter, or is more generous.", "wa": "‏and أكثر تشددًا، و or أكثر تسامحًا.", "a": 2}, {"q": "n = 5, if n < 0 or n > 3: print('outside'). What prints?", "qa": "‏n = 5 مع if n < 0 or n > 3: print('outside'). ماذا يُطبع؟", "o": [["5", "5"], ["outside", "outside"], ["Nothing", "لا شيء"], ["An error", "خطأ"]], "w": "5 is above 3, so the second side of or holds.", "wa": "‏5 أكبر من 3، فالطرف الثاني من or يتحقق.", "a": 1}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa;
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
