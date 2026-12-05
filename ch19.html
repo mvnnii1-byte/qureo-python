@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 19 - Functions (3) | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 19 · Functions (3)</h1>
+<div class="h1ar">الفصل التاسع عشر · الدوال (3)</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 27</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo Python course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "Which version is correct?  (wrong argument count)", "qa": "أي نسخة صحيحة؟  (عدد خاطئ)", "o": [["total3(1, 2)", ""], ["\"Fast: \" + min(a, b)", ""], ["total3(1, 2, 3) alone", ""], ["total3(1, 2, 3)", ""]], "a": 3, "w": "The other versions have the mistake \"wrong argument count\" which gives: TypeError.", "wa": "النسخ الأخرى فيها الخطأ \"عدد خاطئ\" والنتيجة: TypeError.", "code": ""}, {"q": "Which version is correct?  (result not stored)", "qa": "أي نسخة صحيحة؟  (نتيجة غير محفوظة)", "o": [["x = total3(1, 2, 3)", ""], ["total3(1, 2, 3) alone", ""], ["\"Fast: \" + min(a, b)", ""], ["total3(1, 2)", ""]], "a": 0, "w": "The other versions have the mistake \"result not stored\" which gives: lost value.", "wa": "النسخ الأخرى فيها الخطأ \"نتيجة غير محفوظة\" والنتيجة: lost value.", "code": ""}, {"q": "Which version is correct?  (number joined to text)", "qa": "أي نسخة صحيحة؟  (رقم مع نص)", "o": [["total3(1, 2)", ""], ["\"Fast: \" + str(min(a, b))", ""], ["\"Fast: \" + min(a, b)", ""], ["total3(1, 2, 3) alone", ""]], "a": 1, "w": "The other versions have the mistake \"number joined to text\" which gives: TypeError.", "wa": "النسخ الأخرى فيها الخطأ \"رقم مع نص\" والنتيجة: TypeError.", "code": ""}, {"q": "Which version is correct?  (print not return)", "qa": "أي نسخة صحيحة؟  (print بدل return)", "o": [["\"Fast: \" + min(a, b)", ""], ["total3(1, 2)", ""], ["return a + b + c", ""], ["total3(1, 2, 3) alone", ""]], "a": 2, "w": "The other versions have the mistake \"print not return\" which gives: None.", "wa": "النسخ الأخرى فيها الخطأ \"print بدل return\" والنتيجة: None.", "code": ""}, {"q": "Which version is correct?  (swapped order)", "qa": "أي نسخة صحيحة؟  (ترتيب معكوس)", "o": [["f(a, b, c)", ""], ["total3(1, 2, 3) alone", ""], ["total3(1, 2)", ""], ["\"Fast: \" + min(a, b)", ""]], "a": 0, "w": "The other versions have the mistake \"swapped order\" which gives: wrong result.", "wa": "النسخ الأخرى فيها الخطأ \"ترتيب معكوس\" والنتيجة: wrong result.", "code": ""}, {"q": "Which version is correct?  (flowchart branch mixed)", "qa": "أي نسخة صحيحة؟  (خلط فروع المخطط)", "o": [["\"Fast: \" + min(a, b)", ""], ["total3(1, 2, 3) alone", ""], ["total3(1, 2)", ""], ["match branch to code", ""]], "a": 3, "w": "The other versions have the mistake \"flowchart branch mixed\" which gives: wrong path.", "wa": "النسخ الأخرى فيها الخطأ \"خلط فروع المخطط\" والنتيجة: wrong path.", "code": ""}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["155\n164", ""], ["play soccer", ""], ["156.5\nFastest: 156.5", ""], ["6\n60", ""]], "a": 3, "w": "Run it line by line. The output is: 6 / 60", "wa": "نفّذه سطرًا سطرًا. الناتج: 6 / 60", "code": "def total3(a, b, c):\nreturn a + b + c\n\nprint(total3(1, 2, 3))\nprint(total3(10, 20, 30))"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["6\n60", ""], ["156.5\nFastest: 156.5", ""], ["play soccer", ""], ["155\n164", ""]], "a": 3, "w": "Run it line by line. The output is: 155 / 164", "wa": "نفّذه سطرًا سطرًا. الناتج: 155 / 164", "code": "def total3(a, b, c):\nreturn a + b + c\n\nteamA = total3(37, 62, 56)\nteamB = total3(39, 66, 59)\nprint(teamA)\nprint(teamB)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["155\n164", ""], ["156.5\nFastest: 156.5", ""], ["6\n60", ""], ["play soccer", ""]], "a": 1, "w": "Run it line by line. The output is: 156.5 / Fastest: 156.5", "wa": "نفّذه سطرًا سطرًا. الناتج: 156.5 / Fastest: 156.5", "code": "a = 156.5\nb = 165.0\nc = 164.5\nprint(min(a, b, c))\nprint(\"Fastest: \" + str(min(a, b, c)))"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["155\n164", ""], ["156.5\nFastest: 156.5", ""], ["6\n60", ""], ["play soccer", ""]], "a": 3, "w": "Run it line by line. The output is: play soccer", "wa": "نفّذه سطرًا سطرًا. الناتج: play soccer", "code": "weather = \"sunny\"\nfriends = 11\nif weather == \"sunny\":\nif friends >= 11:\nprint(\"play soccer\")\nelse:\nprint(\"play badminton\")\nelse:\nprint(\"watch a movie\")"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["error", "خطأ"], ["14", ""], ["9", ""], ["10", ""]], "a": 3, "w": "The correct answer is 10.", "wa": "الإجابة الصحيحة: 10.", "code": "def f(a, b, c):\nreturn a * b + c\nprint(f(2, 3, 4))"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["9", ""], ["5", ""], ["2", ""], ["16", ""]], "a": 0, "w": "The correct answer is 9.", "wa": "الإجابة الصحيحة: 9.", "code": "a = 5\nb = 2\nc = 9\nprint(max(a, b, c))"}, {"q": "What does def total3(a, b, c): mean or do?", "qa": "ماذا تعني def total3(a, b, c): أو ماذا تفعل؟", "o": [["three parameters", "ثلاثة معاملات"], ["stores 155", "يخزن 155"], ["one missing", "ينقص مُدخل"], ["new values", "قيم جديدة"]], "a": 0, "w": "def total3(a, b, c):: three parameters.", "wa": "def total3(a, b, c):: ثلاثة معاملات.", "code": ""}, {"q": "What does total3(10, 20, 30) mean or do?", "qa": "ماذا تعني total3(10, 20, 30) أو ماذا تفعل؟", "o": [["stores 155", "يخزن 155"], ["new values", "قيم جديدة"], ["one missing", "ينقص مُدخل"], ["three parameters", "ثلاثة معاملات"]], "a": 1, "w": "total3(10, 20, 30): new values.", "wa": "total3(10, 20, 30): قيم جديدة.", "code": ""}, {"q": "What does total3(1, 2) mean or do?", "qa": "ماذا تعني total3(1, 2) أو ماذا تفعل؟", "o": [["new values", "قيم جديدة"], ["one missing", "ينقص مُدخل"], ["stores 155", "يخزن 155"], ["three parameters", "ثلاثة معاملات"]], "a": 1, "w": "total3(1, 2): one missing.", "wa": "total3(1, 2): ينقص مُدخل.", "code": ""}, {"q": "What does teamA = total3(...) mean or do?", "qa": "ماذا تعني teamA = total3(...) أو ماذا تفعل؟", "o": [["new values", "قيم جديدة"], ["one missing", "ينقص مُدخل"], ["stores 155", "يخزن 155"], ["three parameters", "ثلاثة معاملات"]], "a": 2, "w": "teamA = total3(...): stores 155.", "wa": "teamA = total3(...): يخزن 155.", "code": ""}, {"q": "What does teamB = total3(...) mean or do?", "qa": "ماذا تعني teamB = total3(...) أو ماذا تفعل؟", "o": [["one missing", "ينقص مُدخل"], ["three parameters", "ثلاثة معاملات"], ["new values", "قيم جديدة"], ["stores 164", "يخزن 164"]], "a": 3, "w": "teamB = total3(...): stores 164.", "wa": "teamB = total3(...): يخزن 164.", "code": ""}, {"q": "What does print(teamA) mean or do?", "qa": "ماذا تعني print(teamA) أو ماذا تفعل؟", "o": [["one missing", "ينقص مُدخل"], ["new values", "قيم جديدة"], ["three parameters", "ثلاثة معاملات"], ["shows it", "يعرضه"]], "a": 3, "w": "print(teamA): shows it.", "wa": "print(teamA): يعرضه.", "code": ""}, {"q": "What does teamB > teamA mean or do?", "qa": "ماذا تعني teamB > teamA أو ماذا تفعل؟", "o": [["one missing", "ينقص مُدخل"], ["three parameters", "ثلاثة معاملات"], ["new values", "قيم جديدة"], ["compare results", "قارن النتائج"]], "a": 3, "w": "teamB > teamA: compare results.", "wa": "teamB > teamA: قارن النتائج.", "code": ""}, {"q": "What does min(a, b, c) mean or do?", "qa": "ماذا تعني min(a, b, c) أو ماذا تفعل؟", "o": [["smallest", "الأصغر"], ["new values", "قيم جديدة"], ["three parameters", "ثلاثة معاملات"], ["one missing", "ينقص مُدخل"]], "a": 0, "w": "min(a, b, c): smallest.", "wa": "min(a, b, c): الأصغر.", "code": ""}, {"q": "What does max(a, b, c) mean or do?", "qa": "ماذا تعني max(a, b, c) أو ماذا تفعل؟", "o": [["one missing", "ينقص مُدخل"], ["new values", "قيم جديدة"], ["biggest", "الأكبر"], ["three parameters", "ثلاثة معاملات"]], "a": 2, "w": "max(a, b, c): biggest.", "wa": "max(a, b, c): الأكبر.", "code": ""}, {"q": "What does str(min(...)) mean or do?", "qa": "ماذا تعني str(min(...)) أو ماذا تفعل؟", "o": [["new values", "قيم جديدة"], ["three parameters", "ثلاثة معاملات"], ["one missing", "ينقص مُدخل"], ["number to text", "رقم إلى نص"]], "a": 3, "w": "str(min(...)): number to text.", "wa": "str(min(...)): رقم إلى نص.", "code": ""}, {"q": "What does \"...\" + min(...) mean or do?", "qa": "ماذا تعني \"...\" + min(...) أو ماذا تفعل؟", "o": [["new values", "قيم جديدة"], ["needs str", "يحتاج str"], ["three parameters", "ثلاثة معاملات"], ["one missing", "ينقص مُدخل"]], "a": 1, "w": "\"...\" + min(...): needs str.", "wa": "\"...\" + min(...): يحتاج str.", "code": ""}, {"q": "What does weather == \"sunny\" mean or do?", "qa": "ماذا تعني weather == \"sunny\" أو ماذا تفعل؟", "o": [["one missing", "ينقص مُدخل"], ["three parameters", "ثلاثة معاملات"], ["first diamond", "المعين الأول"], ["new values", "قيم جديدة"]], "a": 2, "w": "weather == \"sunny\": first diamond.", "wa": "weather == \"sunny\": المعين الأول.", "code": ""}, {"q": "What does friends >= 11 mean or do?", "qa": "ماذا تعني friends >= 11 أو ماذا تفعل؟", "o": [["second diamond", "المعين الثاني"], ["one missing", "ينقص مُدخل"], ["three parameters", "ثلاثة معاملات"], ["new values", "قيم جديدة"]], "a": 0, "w": "friends >= 11: second diamond.", "wa": "friends >= 11: المعين الثاني.", "code": ""}, {"q": "What does print(\"play soccer\") mean or do?", "qa": "ماذا تعني print(\"play soccer\") أو ماذا تفعل؟", "o": [["three parameters", "ثلاثة معاملات"], ["rectangle", "مستطيل"], ["one missing", "ينقص مُدخل"], ["new values", "قيم جديدة"]], "a": 1, "w": "print(\"play soccer\"): rectangle.", "wa": "print(\"play soccer\"): مستطيل.", "code": ""}, {"q": "What does else branches mean or do?", "qa": "ماذا تعني else branches أو ماذا تفعل؟", "o": [["other paths", "مسارات أخرى"], ["new values", "قيم جديدة"], ["three parameters", "ثلاثة معاملات"], ["one missing", "ينقص مُدخل"]], "a": 0, "w": "else branches: other paths.", "wa": "else branches: مسارات أخرى.", "code": ""}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa; var oc=document.getElementById('cb'); if(oc) oc.remove(); if(d.code){var p=document.createElement('pre'); p.id='cb'; p.textContent=d.code; p.style.cssText='background:#12151c;color:#e8ecf5;padding:12px 14px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;font-size:15px;margin:0 0 14px'; el('qar').after(p);}
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>

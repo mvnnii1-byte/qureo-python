@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 24 - Comprehension Check: for and Nested if | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 24 · Comprehension Check: for and Nested if</h1>
+<div class="h1ar">الفصل الرابع والعشرون · اختبار الفهم: for وif المتداخلة</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 30</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo Python course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "Which version is correct?  (text without quotes)", "qa": "أي نسخة صحيحة؟  (نص بلا تنصيص)", "o": [["[hello, hi]", ""], ["[\"hello\", \"hi\"]", ""], ["if at for level", ""], ["else under outer if", ""]], "a": 1, "w": "The other versions have the mistake \"text without quotes\" which gives: NameError.", "wa": "النسخ الأخرى فيها الخطأ \"نص بلا تنصيص\" والنتيجة: NameError.", "code": ""}, {"q": "Which version is correct?  (if not indented in for)", "qa": "أي نسخة صحيحة؟  (if غير مزاحة)", "o": [["else under outer if", ""], ["if at for level", ""], ["indent the if", ""], ["[hello, hi]", ""]], "a": 2, "w": "The other versions have the mistake \"if not indented in for\" which gives: wrong output.", "wa": "النسخ الأخرى فيها الخطأ \"if غير مزاحة\" والنتيجة: wrong output.", "code": ""}, {"q": "Which version is correct?  (else at wrong indent)", "qa": "أي نسخة صحيحة؟  (else بإزاحة خاطئة)", "o": [["else under outer if", ""], ["else under inner if", ""], ["if at for level", ""], ["[hello, hi]", ""]], "a": 1, "w": "The other versions have the mistake \"else at wrong indent\" which gives: wrong branch.", "wa": "النسخ الأخرى فيها الخطأ \"else بإزاحة خاطئة\" والنتيجة: wrong branch.", "code": ""}, {"q": "Which version is correct?  (= instead of ==)", "qa": "أي نسخة صحيحة؟  (= بدل ==)", "o": [["if team == \"Red\"", ""], ["else under outer if", ""], ["if at for level", ""], ["[hello, hi]", ""]], "a": 0, "w": "The other versions have the mistake \"= instead of ==\" which gives: SyntaxError.", "wa": "النسخ الأخرى فيها الخطأ \"= بدل ==\" والنتيجة: SyntaxError.", "code": ""}, {"q": "Which version is correct?  (missing colon)", "qa": "أي نسخة صحيحة؟  (نقطتان ناقصتان)", "o": [["else under outer if", ""], ["if at for level", ""], ["[hello, hi]", ""], ["elif team == \"Blue\":", ""]], "a": 3, "w": "The other versions have the mistake \"missing colon\" which gives: SyntaxError.", "wa": "النسخ الأخرى فيها الخطأ \"نقطتان ناقصتان\" والنتيجة: SyntaxError.", "code": ""}, {"q": "Which version is correct?  (wrong text case)", "qa": "أي نسخة صحيحة؟  (حالة أحرف خاطئة)", "o": [["[hello, hi]", ""], ["if at for level", ""], ["else under outer if", ""], ["\"Red Team\"", ""]], "a": 3, "w": "The other versions have the mistake \"wrong text case\" which gives: never matches.", "wa": "النسخ الأخرى فيها الخطأ \"حالة أحرف خاطئة\" والنتيجة: never matches.", "code": ""}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["8\n11\n14", ""], ["good morning\ngood night\nhello", ""], ["80\n88\n92", ""], ["amusement park", ""]], "a": 0, "w": "Run it line by line. The output is: 8 / 11 / 14", "wa": "نفّذه سطرًا سطرًا. الناتج: 8 / 11 / 14", "code": "size_list = [8, 11, 14]\nfor size in size_list:\nprint(size)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["amusement park", ""], ["good morning\ngood night\nhello", ""], ["8\n11\n14", ""], ["80\n88\n92", ""]], "a": 1, "w": "Run it line by line. The output is: good morning / good night / hello", "wa": "نفّذه سطرًا سطرًا. الناتج: good morning / good night / hello", "code": "word_list = [\"good morning\", \"good night\", \"hello\"]\nfor word in word_list:\nprint(word)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["8\n11\n14", ""], ["80\n88\n92", ""], ["amusement park", ""], ["good morning\ngood night\nhello", ""]], "a": 1, "w": "Run it line by line. The output is: 80 / 88 / 92", "wa": "نفّذه سطرًا سطرًا. الناتج: 80 / 88 / 92", "code": "score_list = [70, 80, 66, 88, 92]\nfor score in score_list:\nif score >= 80:\nprint(score)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["80\n88\n92", ""], ["amusement park", ""], ["8\n11\n14", ""], ["good morning\ngood night\nhello", ""]], "a": 1, "w": "Run it line by line. The output is: amusement park", "wa": "نفّذه سطرًا سطرًا. الناتج: amusement park", "code": "weather = \"sunny\"\nteam = \"Team Blue\"\nif weather == \"sunny\":\nif team == \"Team Red\":\nprint(\"park\")\nelse:\nprint(\"amusement park\")\nelse:\nprint(\"aquarium\")"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["8\n11\n14", ""], ["science museum", ""], ["80\n88\n92", ""], ["good morning\ngood night\nhello", ""]], "a": 1, "w": "Run it line by line. The output is: science museum", "wa": "نفّذه سطرًا سطرًا. الناتج: science museum", "code": "weather = \"sunny\"\nteam = \"Blue Team\"\nif weather == \"sunny\":\nif team == \"Red Team\":\nprint(\"ranch\")\nelif team == \"Blue Team\":\nprint(\"science museum\")\nelse:\nprint(\"candy factory\")\nelse:\nprint(\"canceled\")"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["90 then 75", "90 ثم 75"], ["all three", "الثلاثة"], ["nothing", "لا شيء"], ["60", ""]], "a": 0, "w": "The correct answer is 90 then 75.", "wa": "الإجابة الصحيحة: 90 ثم 75.", "code": "for s in [60, 90, 75]:\nif s >= 75:\nprint(s)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["nothing", "لا شيء"], ["error", "خطأ"], ["park", ""], ["home", ""]], "a": 3, "w": "The correct answer is home.", "wa": "الإجابة الصحيحة: home.", "code": "w = \"rainy\"\nt = \"A\"\nif w == \"sunny\":\nif t == \"A\":\nprint(\"park\")\nelse:\nprint(\"home\")"}, {"q": "What does for size in size_list: mean or do?", "qa": "ماذا تعني for size in size_list: أو ماذا تفعل؟", "o": [["round 3", "الدورة 3"], ["each value", "كل قيمة"], ["round 2", "الدورة 2"], ["round 1", "الدورة 1"]], "a": 1, "w": "for size in size_list:: each value.", "wa": "for size in size_list:: كل قيمة.", "code": ""}, {"q": "What does print(size) mean or do?", "qa": "ماذا تعني print(size) أو ماذا تفعل؟", "o": [["round 1", "الدورة 1"], ["round 2", "الدورة 2"], ["each value", "كل قيمة"], ["round 3", "الدورة 3"]], "a": 0, "w": "print(size): round 1.", "wa": "print(size): الدورة 1.", "code": ""}, {"q": "What does print(size) mean or do?", "qa": "ماذا تعني print(size) أو ماذا تفعل؟", "o": [["each value", "كل قيمة"], ["round 3", "الدورة 3"], ["round 2", "الدورة 2"], ["round 1", "الدورة 1"]], "a": 2, "w": "print(size): round 2.", "wa": "print(size): الدورة 2.", "code": ""}, {"q": "What does print(size) mean or do?", "qa": "ماذا تعني print(size) أو ماذا تفعل؟", "o": [["each value", "كل قيمة"], ["round 1", "الدورة 1"], ["round 3", "الدورة 3"], ["round 2", "الدورة 2"]], "a": 2, "w": "print(size): round 3.", "wa": "print(size): الدورة 3.", "code": ""}, {"q": "What does word_list = [...] mean or do?", "qa": "ماذا تعني word_list = [...] أو ماذا تفعل؟", "o": [["round 2", "الدورة 2"], ["three texts", "ثلاثة نصوص"], ["each value", "كل قيمة"], ["round 1", "الدورة 1"]], "a": 1, "w": "word_list = [...]: three texts.", "wa": "word_list = [...]: ثلاثة نصوص.", "code": ""}, {"q": "What does \"good morning\" mean or do?", "qa": "ماذا تعني \"good morning\" أو ماذا تفعل؟", "o": [["space inside quotes", "المسافة داخل التنصيص"], ["round 1", "الدورة 1"], ["round 2", "الدورة 2"], ["each value", "كل قيمة"]], "a": 0, "w": "\"good morning\": space inside quotes.", "wa": "\"good morning\": المسافة داخل التنصيص.", "code": ""}, {"q": "What does word mean or do?", "qa": "ماذا تعني word أو ماذا تفعل؟", "o": [["round 3", "الدورة 3"], ["round 2", "الدورة 2"], ["round 1", "الدورة 1"], ["each value", "كل قيمة"]], "a": 1, "w": "word: round 2.", "wa": "word: الدورة 2.", "code": ""}, {"q": "What does len(word_list) mean or do?", "qa": "ماذا تعني len(word_list) أو ماذا تفعل؟", "o": [["each value", "كل قيمة"], ["round 2", "الدورة 2"], ["round 1", "الدورة 1"], ["count", "العدد"]], "a": 3, "w": "len(word_list): count.", "wa": "len(word_list): العدد.", "code": ""}, {"q": "What does score >= 80 mean or do?", "qa": "ماذا تعني score >= 80 أو ماذا تفعل؟", "o": [["round 2", "الدورة 2"], ["each round", "كل دورة"], ["each value", "كل قيمة"], ["round 1", "الدورة 1"]], "a": 1, "w": "score >= 80: each round.", "wa": "score >= 80: كل دورة.", "code": ""}, {"q": "What does print(score) mean or do?", "qa": "ماذا تعني print(score) أو ماذا تفعل؟", "o": [["round 1", "الدورة 1"], ["each value", "كل قيمة"], ["only when True", "فقط عند True"], ["round 2", "الدورة 2"]], "a": 2, "w": "print(score): only when True.", "wa": "print(score): فقط عند True.", "code": ""}, {"q": "What does 70 and 66 mean or do?", "qa": "ماذا تعني 70 and 66 أو ماذا تفعل؟", "o": [["round 1", "الدورة 1"], ["each value", "كل قيمة"], ["condition False", "الشرط False"], ["round 2", "الدورة 2"]], "a": 2, "w": "70 and 66: condition False.", "wa": "70 and 66: الشرط False.", "code": ""}, {"q": "What does count mean or do?", "qa": "ماذا تعني count أو ماذا تفعل؟", "o": [["matches", "مطابقات"], ["round 2", "الدورة 2"], ["each value", "كل قيمة"], ["round 1", "الدورة 1"]], "a": 0, "w": "count: matches.", "wa": "count: مطابقات.", "code": ""}, {"q": "What does weather == \"sunny\" mean or do?", "qa": "ماذا تعني weather == \"sunny\" أو ماذا تفعل؟", "o": [["outer test", "الاختبار الخارجي"], ["round 2", "الدورة 2"], ["round 1", "الدورة 1"], ["each value", "كل قيمة"]], "a": 0, "w": "weather == \"sunny\": outer test.", "wa": "weather == \"sunny\": الاختبار الخارجي.", "code": ""}, {"q": "What does team == \"Team Red\" mean or do?", "qa": "ماذا تعني team == \"Team Red\" أو ماذا تفعل؟", "o": [["round 2", "الدورة 2"], ["each value", "كل قيمة"], ["inner test", "الاختبار الداخلي"], ["round 1", "الدورة 1"]], "a": 2, "w": "team == \"Team Red\": inner test.", "wa": "team == \"Team Red\": الاختبار الداخلي.", "code": ""}, {"q": "What does inner else mean or do?", "qa": "ماذا تعني inner else أو ماذا تفعل؟", "o": [["round 1", "الدورة 1"], ["each value", "كل قيمة"], ["round 2", "الدورة 2"], ["amusement park", ""]], "a": 3, "w": "inner else: amusement park.", "wa": "inner else: amusement park.", "code": ""}, {"q": "What does outer else mean or do?", "qa": "ماذا تعني outer else أو ماذا تفعل؟", "o": [["aquarium", ""], ["round 2", "الدورة 2"], ["each value", "كل قيمة"], ["round 1", "الدورة 1"]], "a": 0, "w": "outer else: aquarium.", "wa": "outer else: aquarium.", "code": ""}, {"q": "What does Red Team? mean or do?", "qa": "ماذا تعني Red Team? أو ماذا تفعل؟", "o": [["each value", "كل قيمة"], ["round 1", "الدورة 1"], ["round 2", "الدورة 2"], ["first inner test", "الاختبار الداخلي الأول"]], "a": 3, "w": "Red Team?: first inner test.", "wa": "Red Team?: الاختبار الداخلي الأول.", "code": ""}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa; var oc=document.getElementById('cb'); if(oc) oc.remove(); if(d.code){var p=document.createElement('pre'); p.id='cb'; p.textContent=d.code; p.style.cssText='background:#12151c;color:#e8ecf5;padding:12px 14px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;font-size:15px;margin:0 0 14px'; el('qar').after(p);}
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
