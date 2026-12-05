@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 14 - Comprehension Check: Functions | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 14 · Comprehension Check: Functions</h1>
+<div class="h1ar">الفصل الرابع عشر · اختبار الفهم: الدوال</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 27</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo Python course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "Which version is correct?  (call without brackets)", "qa": "أي نسخة صحيحة؟  (استدعاء بلا قوسين)", "o": [["hello", ""], ["area(3)", ""], ["print(a+b)", ""], ["hello()", ""]], "a": 3, "w": "The other versions have the mistake \"call without brackets\" which gives: no output.", "wa": "النسخ الأخرى فيها الخطأ \"استدعاء بلا قوسين\" والنتيجة: no output.", "code": ""}, {"q": "Which version is correct?  (print instead of return)", "qa": "أي نسخة صحيحة؟  (print بدل return)", "o": [["return a+b", ""], ["hello", ""], ["area(3)", ""], ["print(a+b)", ""]], "a": 0, "w": "The other versions have the mistake \"print instead of return\" which gives: None.", "wa": "النسخ الأخرى فيها الخطأ \"print بدل return\" والنتيجة: None.", "code": ""}, {"q": "Which version is correct?  (too few arguments)", "qa": "أي نسخة صحيحة؟  (مُدخلات أقل)", "o": [["hello", ""], ["area(3, 5)", ""], ["area(3)", ""], ["print(a+b)", ""]], "a": 1, "w": "The other versions have the mistake \"too few arguments\" which gives: TypeError.", "wa": "النسخ الأخرى فيها الخطأ \"مُدخلات أقل\" والنتيجة: TypeError.", "code": ""}, {"q": "Which version is correct?  (missing import)", "qa": "أي نسخة صحيحة؟  (import ناقص)", "o": [["import math", ""], ["print(a+b)", ""], ["hello", ""], ["area(3)", ""]], "a": 0, "w": "The other versions have the mistake \"missing import\" which gives: NameError.", "wa": "النسخ الأخرى فيها الخطأ \"import ناقص\" والنتيجة: NameError.", "code": ""}, {"q": "Which version is correct?  (no colon)", "qa": "أي نسخة صحيحة؟  (بلا نقطتين)", "o": [["print(a+b)", ""], ["def f(a):", ""], ["hello", ""], ["area(3)", ""]], "a": 1, "w": "The other versions have the mistake \"no colon\" which gives: SyntaxError.", "wa": "النسخ الأخرى فيها الخطأ \"بلا نقطتين\" والنتيجة: SyntaxError.", "code": ""}, {"q": "Which version is correct?  (code after return)", "qa": "أي نسخة صحيحة؟  (كود بعد return)", "o": [["area(3)", ""], ["hello", ""], ["print(a)\nreturn a", ""], ["print(a+b)", ""]], "a": 2, "w": "The other versions have the mistake \"code after return\" which gives: never runs.", "wa": "النسخ الأخرى فيها الخطأ \"كود بعد return\" والنتيجة: never runs.", "code": ""}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["Hi", ""], ["Pass\nFail", ""], ["15\n5", ""], ["3\n2\n3", ""]], "a": 0, "w": "Run it line by line. The output is: Hi", "wa": "نفّذه سطرًا سطرًا. الناتج: Hi", "code": "def hello():\nprint(\"Hi\")\n\nhello()\nhello"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["3\n2\n3", ""], ["Pass\nFail", ""], ["15\n5", ""], ["Hi", ""]], "a": 2, "w": "Run it line by line. The output is: 15 / 5", "wa": "نفّذه سطرًا سطرًا. الناتج: 15 / 5", "code": "def area(w, h):\nreturn w * h\n\nsize = area(3, 5)\nprint(size)\nprint(area(2, 2) + 1)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["Pass\nFail", ""], ["15\n5", ""], ["3\n2\n3", ""], ["Hi", ""]], "a": 2, "w": "Run it line by line. The output is: 3 / 2 / 3", "wa": "نفّذه سطرًا سطرًا. الناتج: 3 / 2 / 3", "code": "import math\nprint(round(2.6))\nprint(math.floor(2.6))\nprint(math.ceil(2.1))"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["3\n2\n3", ""], ["Hi", ""], ["15\n5", ""], ["Pass\nFail", ""]], "a": 3, "w": "Run it line by line. The output is: Pass / Fail", "wa": "نفّذه سطرًا سطرًا. الناتج: Pass / Fail", "code": "def grade(score):\nif score >= 50:\nreturn \"Pass\"\nreturn \"Fail\"\n\nprint(grade(70))\nprint(grade(20))"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["8", ""], ["6", ""], ["error", "خطأ"], ["7", ""]], "a": 3, "w": "The correct answer is 7.", "wa": "الإجابة الصحيحة: 7.", "code": "def f(a, b):\nreturn a * b\nprint(f(2, 3) + 1)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["7", ""], ["7.9", ""], ["error", "خطأ"], ["8", ""]], "a": 0, "w": "The correct answer is 7.", "wa": "الإجابة الصحيحة: 7.", "code": "import math\nprint(math.floor(7.9))"}, {"q": "What does def hello(): mean or do?", "qa": "ماذا تعني def hello(): أو ماذا تفعل؟", "o": [["runs it", "يشغلها"], ["saves it", "يحفظها"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["prints twice", "تطبع مرتين"]], "a": 1, "w": "def hello():: saves it.", "wa": "def hello():: يحفظها.", "code": ""}, {"q": "What does hello() mean or do?", "qa": "ماذا تعني hello() أو ماذا تفعل؟", "o": [["prints twice", "تطبع مرتين"], ["saves it", "يحفظها"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["runs it", "يشغلها"]], "a": 3, "w": "hello(): runs it.", "wa": "hello(): يشغلها.", "code": ""}, {"q": "What does hello mean or do?", "qa": "ماذا تعني hello أو ماذا تفعل؟", "o": [["runs it", "يشغلها"], ["prints twice", "تطبع مرتين"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["saves it", "يحفظها"]], "a": 2, "w": "hello: no brackets, no run.", "wa": "hello: بلا قوسين لا تعمل.", "code": ""}, {"q": "What does two calls mean or do?", "qa": "ماذا تعني two calls أو ماذا تفعل؟", "o": [["prints twice", "تطبع مرتين"], ["runs it", "يشغلها"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["saves it", "يحفظها"]], "a": 0, "w": "two calls: prints twice.", "wa": "two calls: تطبع مرتين.", "code": ""}, {"q": "What does size = ... mean or do?", "qa": "ماذا تعني size = ... أو ماذا تفعل؟", "o": [["stores 15", "تخزن 15"], ["runs it", "يشغلها"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["saves it", "يحفظها"]], "a": 0, "w": "size = ...: stores 15.", "wa": "size = ...: تخزن 15.", "code": ""}, {"q": "What does area(2, 2) + 1 mean or do?", "qa": "ماذا تعني area(2, 2) + 1 أو ماذا تفعل؟", "o": [["saves it", "يحفظها"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["returned value in a sum", "قيمة مرجعة في جمع"], ["runs it", "يشغلها"]], "a": 2, "w": "area(2, 2) + 1: returned value in a sum.", "wa": "area(2, 2) + 1: قيمة مرجعة في جمع.", "code": ""}, {"q": "What does area(3) mean or do?", "qa": "ماذا تعني area(3) أو ماذا تفعل؟", "o": [["no brackets, no run", "بلا قوسين لا تعمل"], ["runs it", "يشغلها"], ["saves it", "يحفظها"], ["missing argument", "مُدخل ناقص"]], "a": 3, "w": "area(3): missing argument.", "wa": "area(3): مُدخل ناقص.", "code": ""}, {"q": "What does round(2.6) mean or do?", "qa": "ماذا تعني round(2.6) أو ماذا تفعل؟", "o": [["saves it", "يحفظها"], ["runs it", "يشغلها"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["nearest", "الأقرب"]], "a": 3, "w": "round(2.6): nearest.", "wa": "round(2.6): الأقرب.", "code": ""}, {"q": "What does math.floor(2.6) mean or do?", "qa": "ماذا تعني math.floor(2.6) أو ماذا تفعل؟", "o": [["saves it", "يحفظها"], ["runs it", "يشغلها"], ["down", "للأسفل"], ["no brackets, no run", "بلا قوسين لا تعمل"]], "a": 2, "w": "math.floor(2.6): down.", "wa": "math.floor(2.6): للأسفل.", "code": ""}, {"q": "What does math.ceil(2.1) mean or do?", "qa": "ماذا تعني math.ceil(2.1) أو ماذا تفعل؟", "o": [["runs it", "يشغلها"], ["up", "للأعلى"], ["saves it", "يحفظها"], ["no brackets, no run", "بلا قوسين لا تعمل"]], "a": 1, "w": "math.ceil(2.1): up.", "wa": "math.ceil(2.1): للأعلى.", "code": ""}, {"q": "What does round(2.567, 2) mean or do?", "qa": "ماذا تعني round(2.567, 2) أو ماذا تفعل؟", "o": [["two decimals", "منزلتان"], ["runs it", "يشغلها"], ["saves it", "يحفظها"], ["no brackets, no run", "بلا قوسين لا تعمل"]], "a": 0, "w": "round(2.567, 2): two decimals.", "wa": "round(2.567, 2): منزلتان.", "code": ""}, {"q": "What does grade(70) mean or do?", "qa": "ماذا تعني grade(70) أو ماذا تفعل؟", "o": [["first return runs", "أول return يعمل"], ["runs it", "يشغلها"], ["saves it", "يحفظها"], ["no brackets, no run", "بلا قوسين لا تعمل"]], "a": 0, "w": "grade(70): first return runs.", "wa": "grade(70): أول return يعمل.", "code": ""}, {"q": "What does grade(20) mean or do?", "qa": "ماذا تعني grade(20) أو ماذا تفعل؟", "o": [["saves it", "يحفظها"], ["if skipped", "تخطي if"], ["runs it", "يشغلها"], ["no brackets, no run", "بلا قوسين لا تعمل"]], "a": 1, "w": "grade(20): if skipped.", "wa": "grade(20): تخطي if.", "code": ""}, {"q": "What does return \"Fail\" mean or do?", "qa": "ماذا تعني return \"Fail\" أو ماذا تفعل؟", "o": [["only reached when needed", "لا يُبلغ إلا عند الحاجة"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["saves it", "يحفظها"], ["runs it", "يشغلها"]], "a": 0, "w": "return \"Fail\": only reached when needed.", "wa": "return \"Fail\": لا يُبلغ إلا عند الحاجة.", "code": ""}, {"q": "What does grade(50) mean or do?", "qa": "ماذا تعني grade(50) أو ماذا تفعل؟", "o": [[">= includes 50", ">= تشمل 50"], ["runs it", "يشغلها"], ["no brackets, no run", "بلا قوسين لا تعمل"], ["saves it", "يحفظها"]], "a": 0, "w": "grade(50): >= includes 50.", "wa": "grade(50): >= تشمل 50.", "code": ""}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa; var oc=document.getElementById('cb'); if(oc) oc.remove(); if(d.code){var p=document.createElement('pre'); p.id='cb'; p.textContent=d.code; p.style.cssText='background:#12151c;color:#e8ecf5;padding:12px 14px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;font-size:15px;margin:0 0 14px'; el('qar').after(p);}
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>

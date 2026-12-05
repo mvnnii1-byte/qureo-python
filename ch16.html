@@ -1,0 +1,139 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 16 - Arrays (2) | Qureo practice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#16181d;background:#f6f7f9;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 60px}
+.top{margin-bottom:18px}
+h1{font-size:22px;margin:0}
+.h1ar{font-size:17px;color:#4a5468;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.bar{height:6px;background:#e3e6ec;border-radius:99px;overflow:hidden;margin:16px 0 6px}
+.bar>i{display:block;height:100%;background:#2f6bff;width:0;transition:width .2s}
+.count{font-size:13px;color:#6b7488;display:flex;justify-content:space-between}
+.card{background:#fff;border:1px solid #e3e6ec;border-radius:14px;padding:22px 20px;margin-top:14px}
+.qen{font-size:18px;font-weight:600;margin:0 0 6px}
+.qar{font-size:16px;color:#4a5468;direction:rtl;margin:0 0 16px;font-family:"Noto Sans Arabic",system-ui}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid #cfd5e0;border-radius:10px;padding:12px 14px;font-size:15px;cursor:pointer;font-family:inherit;color:inherit}
+.opt:hover:not(:disabled){border-color:#2f6bff;background:#f5f8ff}
+.opt:disabled{cursor:default}
+.badge{flex:0 0 26px;height:26px;border-radius:7px;background:#eef1f7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#4a5468}
+.opt .txt{flex:1}
+.opt .tar{display:block;font-size:13px;color:#6b7488;direction:rtl;font-family:"Noto Sans Arabic",system-ui}
+.opt.right{border-color:#2e9e5b;background:#eefaf1}
+.opt.right .badge{background:#2e9e5b;color:#fff}
+.opt.wrong{border-color:#d64545;background:#fdf0f0}
+.opt.wrong .badge{background:#d64545;color:#fff}
+.fb{margin-top:16px;border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+.fb.ok{display:block;background:#eefaf1;border:1px solid #b9e6c8}
+.fb.no{display:block;background:#fdf0f0;border:1px solid #f3c4c4}
+.fb b{display:block;margin-bottom:4px}
+.fb .far{direction:rtl;color:#4a5468;font-family:"Noto Sans Arabic",system-ui}
+.actions{display:flex;justify-content:flex-end;margin-top:16px}
+.btn{background:#2f6bff;color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:#2f6bff;border:1.5px solid #2f6bff}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;padding:10px 0}
+.big{font-size:46px;font-weight:700;margin:6px 0}
+.pct{font-size:16px;color:#4a5468}
+.msg{font-size:17px;margin:10px 0 0}
+.miss{text-align:left;margin-top:18px;border-top:1px solid #e3e6ec;padding-top:12px}
+.miss h2{font-size:15px;margin:0 0 8px}
+.miss ol{margin:0;padding-left:22px;font-size:14px;color:#3d4characters}
+.miss li{margin:6px 0}
+.miss .ansline{color:#2e9e5b}
+footer{margin-top:26px;font-size:12px;color:#8a93a5;text-align:center}
+</style></head><body><div class="wrap">
+<div class="top"><h1>Chapter 16 · Arrays (2)</h1>
+<div class="h1ar">الفصل السادس عشر · المصفوفات (2)</div>
+<div class="bar"><i id="bar"></i></div>
+<div class="count"><span id="count">Question 1 / 27</span><span id="score">Score: 0</span></div></div>
+<div id="quiz"><div class="card">
+<p class="qen" id="qen"></p><p class="qar" id="qar"></p>
+<div class="opts" id="opts"></div>
+<div class="fb" id="fb"></div>
+<div class="actions"><button class="btn" id="next" style="display:none">Next question</button></div>
+</div></div>
+<div id="result" style="display:none"><div class="card score">
+<div style="font-size:15px;color:#6b7488">Your score / نتيجتك</div>
+<div class="big" id="big"></div><div class="pct" id="pct"></div>
+<div class="msg" id="msg"></div>
+<div class="miss" id="missbox"><h2>Questions to review / أسئلة تحتاج مراجعة</h2><ol id="misslist"></ol></div>
+<div style="margin-top:20px"><button class="btn ghost" id="again">Try again / إعادة</button></div>
+</div></div>
+<footer>Qureo Python course · <a href="index.html">all chapters</a> · answers explained in English and Arabic</footer>
+</div><script>
+const DATA = [{"q": "Which version is correct?  (total set inside the loop)", "qa": "أي نسخة صحيحة؟  (المجموع داخل الحلقة)", "o": [["total = 0 before the loop", ""], ["range(len(a) + 1)", ""], ["for p in a:\n    total = 0", ""], ["prints every round", ""]], "a": 0, "w": "The other versions have the mistake \"total set inside the loop\" which gives: wrong total.", "wa": "النسخ الأخرى فيها الخطأ \"المجموع داخل الحلقة\" والنتيجة: wrong total.", "code": ""}, {"q": "Which version is correct?  (print inside the loop)", "qa": "أي نسخة صحيحة؟  (الطباعة داخل الحلقة)", "o": [["range(len(a) + 1)", ""], ["print after the loop", ""], ["for p in a:\n    total = 0", ""], ["prints every round", ""]], "a": 1, "w": "The other versions have the mistake \"print inside the loop\" which gives: many lines.", "wa": "النسخ الأخرى فيها الخطأ \"الطباعة داخل الحلقة\" والنتيجة: many lines.", "code": ""}, {"q": "Which version is correct?  (range(len) off by one)", "qa": "أي نسخة صحيحة؟  (خطأ بواحد)", "o": [["prints every round", ""], ["for p in a:\n    total = 0", ""], ["range(len(a))", ""], ["range(len(a) + 1)", ""]], "a": 2, "w": "The other versions have the mistake \"range(len) off by one\" which gives: IndexError.", "wa": "النسخ الأخرى فيها الخطأ \"خطأ بواحد\" والنتيجة: IndexError.", "code": ""}, {"q": "Which version is correct?  (forgot the colon)", "qa": "أي نسخة صحيحة؟  (نسيان النقطتين)", "o": [["for p in a:\n    total = 0", ""], ["range(len(a) + 1)", ""], ["for x in a:", ""], ["prints every round", ""]], "a": 2, "w": "The other versions have the mistake \"forgot the colon\" which gives: SyntaxError.", "wa": "النسخ الأخرى فيها الخطأ \"نسيان النقطتين\" والنتيجة: SyntaxError.", "code": ""}, {"q": "Which version is correct?  (adding text to a number)", "qa": "أي نسخة صحيحة؟  (جمع نص ورقم)", "o": [["range(len(a) + 1)", ""], ["prints every round", ""], ["for p in a:\n    total = 0", ""], ["total + 5", ""]], "a": 3, "w": "The other versions have the mistake \"adding text to a number\" which gives: TypeError.", "wa": "النسخ الأخرى فيها الخطأ \"جمع نص ورقم\" والنتيجة: TypeError.", "code": ""}, {"q": "Which version is correct?  (if not indented in the loop)", "qa": "أي نسخة صحيحة؟  (if غير مزاحة)", "o": [["for p in a:\n    total = 0", ""], ["indent the if", ""], ["range(len(a) + 1)", ""], ["prints every round", ""]], "a": 1, "w": "The other versions have the mistake \"if not indented in the loop\" which gives: wrong count.", "wa": "النسخ الأخرى فيها الخطأ \"if غير مزاحة\" والنتيجة: wrong count.", "code": ""}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["35", ""], ["0 Sara\n1 Omar", ""], ["rice\nsoup\nsalad", ""], ["3", ""]], "a": 2, "w": "Run it line by line. The output is: rice / soup / salad", "wa": "نفّذه سطرًا سطرًا. الناتج: rice / soup / salad", "code": "foods = [\"rice\", \"soup\", \"salad\"]\nfor food in foods:\nprint(food)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["rice\nsoup\nsalad", ""], ["0 Sara\n1 Omar", ""], ["35", ""], ["3", ""]], "a": 2, "w": "Run it line by line. The output is: 35", "wa": "نفّذه سطرًا سطرًا. الناتج: 35", "code": "prices = [5, 10, 20]\ntotal = 0\nfor p in prices:\ntotal = total + p\nprint(total)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["0 Sara\n1 Omar", ""], ["35", ""], ["rice\nsoup\nsalad", ""], ["3", ""]], "a": 3, "w": "Run it line by line. The output is: 3", "wa": "نفّذه سطرًا سطرًا. الناتج: 3", "code": "scores = [40, 75, 90, 55]\ncount = 0\nfor s in scores:\nif s >= 50:\ncount = count + 1\nprint(count)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["3", ""], ["rice\nsoup\nsalad", ""], ["0 Sara\n1 Omar", ""], ["35", ""]], "a": 2, "w": "Run it line by line. The output is: 0 Sara / 1 Omar", "wa": "نفّذه سطرًا سطرًا. الناتج: 0 Sara / 1 Omar", "code": "names = [\"Sara\", \"Omar\"]\nfor i in range(len(names)):\nprint(i, names[i])"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["6", ""], ["error", "خطأ"], ["2", ""], ["4", ""]], "a": 0, "w": "The correct answer is 6.", "wa": "الإجابة الصحيحة: 6.", "code": "a = [2, 4]\nt = 0\nfor x in a:\nt = t + x\nprint(t)"}, {"q": "What does this program print?", "qa": "ماذا يطبع هذا البرنامج؟", "o": [["0", ""], ["1", ""], ["3", ""], ["2", ""]], "a": 3, "w": "The correct answer is 2.", "wa": "الإجابة الصحيحة: 2.", "code": "a = [5, 60, 70]\nc = 0\nfor x in a:\nif x > 50:\nc = c + 1\nprint(c)"}, {"q": "What does for food in foods: mean or do?", "qa": "ماذا تعني for food in foods: أو ماذا تفعل؟", "o": [["round 1", "الدورة 1"], ["one value per round", "قيمة في كل دورة"], ["round 2", "الدورة 2"], ["round 3", "الدورة 3"]], "a": 1, "w": "for food in foods:: one value per round.", "wa": "for food in foods:: قيمة في كل دورة.", "code": ""}, {"q": "What does print(food) mean or do?", "qa": "ماذا تعني print(food) أو ماذا تفعل؟", "o": [["one value per round", "قيمة في كل دورة"], ["round 1", "الدورة 1"], ["round 3", "الدورة 3"], ["round 2", "الدورة 2"]], "a": 1, "w": "print(food): round 1.", "wa": "print(food): الدورة 1.", "code": ""}, {"q": "What does print(food) mean or do?", "qa": "ماذا تعني print(food) أو ماذا تفعل؟", "o": [["one value per round", "قيمة في كل دورة"], ["round 3", "الدورة 3"], ["round 2", "الدورة 2"], ["round 1", "الدورة 1"]], "a": 2, "w": "print(food): round 2.", "wa": "print(food): الدورة 2.", "code": ""}, {"q": "What does print(food) mean or do?", "qa": "ماذا تعني print(food) أو ماذا تفعل؟", "o": [["round 2", "الدورة 2"], ["one value per round", "قيمة في كل دورة"], ["round 3", "الدورة 3"], ["round 1", "الدورة 1"]], "a": 2, "w": "print(food): round 3.", "wa": "print(food): الدورة 3.", "code": ""}, {"q": "What does total = 0 mean or do?", "qa": "ماذا تعني total = 0 أو ماذا تفعل؟", "o": [["start before the loop", "ابدأ قبل الحلقة"], ["round 1", "الدورة 1"], ["round 2", "الدورة 2"], ["one value per round", "قيمة في كل دورة"]], "a": 0, "w": "total = 0: start before the loop.", "wa": "total = 0: ابدأ قبل الحلقة.", "code": ""}, {"q": "What does total = total + p mean or do?", "qa": "ماذا تعني total = total + p أو ماذا تفعل؟", "o": [["add each value", "اجمع كل قيمة"], ["round 2", "الدورة 2"], ["one value per round", "قيمة في كل دورة"], ["round 1", "الدورة 1"]], "a": 0, "w": "total = total + p: add each value.", "wa": "total = total + p: اجمع كل قيمة.", "code": ""}, {"q": "What does print(total) mean or do?", "qa": "ماذا تعني print(total) أو ماذا تفعل؟", "o": [["round 1", "الدورة 1"], ["one value per round", "قيمة في كل دورة"], ["round 2", "الدورة 2"], ["outside the loop", "خارج الحلقة"]], "a": 3, "w": "print(total): outside the loop.", "wa": "print(total): خارج الحلقة.", "code": ""}, {"q": "What does count = 0 mean or do?", "qa": "ماذا تعني count = 0 أو ماذا تفعل؟", "o": [["round 2", "الدورة 2"], ["round 1", "الدورة 1"], ["one value per round", "قيمة في كل دورة"], ["counter starts at 0", "العداد يبدأ من 0"]], "a": 3, "w": "count = 0: counter starts at 0.", "wa": "count = 0: العداد يبدأ من 0.", "code": ""}, {"q": "What does if s >= 50: mean or do?", "qa": "ماذا تعني if s >= 50: أو ماذا تفعل؟", "o": [["round 1", "الدورة 1"], ["round 2", "الدورة 2"], ["one value per round", "قيمة في كل دورة"], ["only some values", "بعض القيم فقط"]], "a": 3, "w": "if s >= 50:: only some values.", "wa": "if s >= 50:: بعض القيم فقط.", "code": ""}, {"q": "What does count = count + 1 mean or do?", "qa": "ماذا تعني count = count + 1 أو ماذا تفعل؟", "o": [["one value per round", "قيمة في كل دورة"], ["inside the if", "داخل if"], ["round 1", "الدورة 1"], ["round 2", "الدورة 2"]], "a": 1, "w": "count = count + 1: inside the if.", "wa": "count = count + 1: داخل if.", "code": ""}, {"q": "What does print(count) mean or do?", "qa": "ماذا تعني print(count) أو ماذا تفعل؟", "o": [["one value per round", "قيمة في كل دورة"], ["75, 90, 55 passed", "نجحت 75 و90 و55"], ["round 1", "الدورة 1"], ["round 2", "الدورة 2"]], "a": 1, "w": "print(count): 75, 90, 55 passed.", "wa": "print(count): نجحت 75 و90 و55.", "code": ""}, {"q": "What does len(names) mean or do?", "qa": "ماذا تعني len(names) أو ماذا تفعل؟", "o": [["round 2", "الدورة 2"], ["number of values", "عدد القيم"], ["round 1", "الدورة 1"], ["one value per round", "قيمة في كل دورة"]], "a": 1, "w": "len(names): number of values.", "wa": "len(names): عدد القيم.", "code": ""}, {"q": "What does range(2) mean or do?", "qa": "ماذا تعني range(2) أو ماذا تفعل؟", "o": [["round 1", "الدورة 1"], ["valid indexes", "فهارس صالحة"], ["one value per round", "قيمة في كل دورة"], ["round 2", "الدورة 2"]], "a": 1, "w": "range(2): valid indexes.", "wa": "range(2): فهارس صالحة.", "code": ""}, {"q": "What does names[i] mean or do?", "qa": "ماذا تعني names[i] أو ماذا تفعل؟", "o": [["round 2", "الدورة 2"], ["one value per round", "قيمة في كل دورة"], ["round 1", "الدورة 1"], ["value at index i", "القيمة عند i"]], "a": 3, "w": "names[i]: value at index i.", "wa": "names[i]: القيمة عند i.", "code": ""}, {"q": "What does print(i, names[i]) mean or do?", "qa": "ماذا تعني print(i, names[i]) أو ماذا تفعل؟", "o": [["round 2", "الدورة 2"], ["index and value", "الفهرس والقيمة"], ["one value per round", "قيمة في كل دورة"], ["round 1", "الدورة 1"]], "a": 1, "w": "print(i, names[i]): index and value.", "wa": "print(i, names[i]): الفهرس والقيمة.", "code": ""}];
+let i = 0, score = 0, missed = [], answered = false;
+const el = id => document.getElementById(id);
+function render() {
+  answered = false;
+  const d = DATA[i];
+  el('bar').style.width = (i / DATA.length * 100) + '%';
+  el('count').textContent = 'Question ' + (i + 1) + ' / ' + DATA.length;
+  el('score').textContent = 'Score: ' + score;
+  el('qen').textContent = d.q;
+  el('qar').textContent = d.qa; var oc=document.getElementById('cb'); if(oc) oc.remove(); if(d.code){var p=document.createElement('pre'); p.id='cb'; p.textContent=d.code; p.style.cssText='background:#12151c;color:#e8ecf5;padding:12px 14px;border-radius:10px;direction:ltr;text-align:left;overflow:auto;font-size:15px;margin:0 0 14px'; el('qar').after(p);}
+  const box = el('opts');
+  box.innerHTML = '';
+  d.o.forEach((o, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="badge">' + 'ABCD'[k] + '</span><span class="txt">' + esc(o[0]) +
+      (o[1] ? '<span class="tar">' + esc(o[1]) + '</span>' : '') + '</span>';
+    b.onclick = () => choose(k);
+    box.appendChild(b);
+  });
+  const fb = el('fb');
+  fb.className = 'fb';
+  fb.innerHTML = '';
+  el('next').style.display = 'none';
+}
+function esc(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function choose(k) {
+  if (answered) return;
+  answered = true;
+  const d = DATA[i];
+  const btns = [...el('opts').children];
+  btns.forEach(b => b.disabled = true);
+  btns[d.a].classList.add('right');
+  const ok = k === d.a;
+  if (ok) { score++; } else { btns[k].classList.add('wrong'); missed.push({q: d.q, qa: d.qa, right: d.o[d.a][0]}); }
+  el('score').textContent = 'Score: ' + score;
+  const fb = el('fb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.innerHTML = '<b>' + (ok ? 'Correct ✓ — صحيح' : 'Wrong ✗ — خطأ') + '</b>' + esc(d.w) +
+    '<div class="far">' + esc(d.wa) + '</div>';
+  el('next').style.display = 'flex';
+  el('next').textContent = (i === DATA.length - 1) ? 'See result / النتيجة' : 'Next question / السؤال التالي';
+}
+function next() {
+  if (i < DATA.length - 1) { i++; render(); } else { finish(); }
+}
+function finish() {
+  const pct = Math.round(score / DATA.length * 100);
+  el('bar').style.width = '100%';
+  el('count').textContent = 'Finished / انتهى';
+  el('quiz').style.display = 'none';
+  el('result').style.display = 'block';
+  el('big').textContent = score + ' / ' + DATA.length;
+  el('pct').textContent = pct + '%';
+  el('msg').textContent = pct >= 90 ? 'Excellent! ممتاز' : pct >= 70 ? 'Good job. Keep practising. جيد، واصل التدريب.' : 'Review the chapter and try again. راجع الفصل وحاول مرة أخرى.';
+  const ml = el('misslist');
+  ml.innerHTML = '';
+  missed.forEach(m => {
+    const li = document.createElement('li');
+    li.innerHTML = esc(m.q) + '<br><span class="ansline">✔ ' + esc(m.right) + '</span>';
+    ml.appendChild(li);
+  });
+  el('missbox').style.display = missed.length ? 'block' : 'none';
+}
+function restart() {
+  i = 0; score = 0; missed = [];
+  el('result').style.display = 'none';
+  el('quiz').style.display = 'block';
+  render();
+}
+document.addEventListener('DOMContentLoaded', () => { render(); el('next').onclick = next; el('again').onclick = restart; });
+</script></body></html>
